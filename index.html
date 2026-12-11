@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads de frota</title>
+<meta name="claude:search" content="Base de prospecção de empresas com frota, protegida por senha: transportadoras, empresas de ônibus, oficinas de hidráulica e empresas com frota própria, com dono, risco de crédito, gatilhos e compras públicas. A pessoa filtra por cidade, bairro, segmento, porte e sinais de frota, vê a temperatura de cada lead (quente, morno, frio) com a pontuação explicada e abre a ficha com contatos. Parece uma planilha de CRM com tabela grande e panorama em barras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#f1ede7);--mute:light-dark(#5d5852,#a8a198);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ff6a4d);--hot:light-dark(#c8371e,#ff6a4d);--warm:light-dark(#a8660b,#e8a33d);--cold:light-dark(#4f6475,#8fa6b8);--soft:light-dark(#f4f2ee,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:700}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}.small{font-size:14px}
+a{color:var(--brick)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;border-radius:2px}
+.btn.sec{background:transparent;color:var(--ink)}
+input[type=text],input[type=password],input[type=search],select{min-height:44px;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);border-radius:2px;width:100%}
+label{font-size:14px;color:var(--mute);display:block}
+/* trava */
+#trava{min-height:100vh;display:grid;place-items:center}
+#trava form{background:var(--panel);border-top:6px solid var(--brick);padding:28px;max-width:440px;width:100%}
+#trava .row{display:flex;gap:8px;margin-top:8px}
+#prog{height:6px;background:var(--rule);margin:14px 0 6px}#prog i{display:block;height:100%;width:0;background:var(--brick)}
+/* topo */
+header{background:light-dark(#111,#2b2622);color:#f1ede7}
+header .mute,.ficha-top .mute{color:#bdb6ad}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:14px}
+nav a{color:inherit;text-decoration:none;padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;font-weight:700}
+nav a[aria-current=page]{border-color:var(--brick)}
+.temp-bar{display:flex;height:34px;margin:16px 0 6px;font-weight:700;font-size:14px}
+.temp-bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;color:#fff}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.q{background:var(--hot)}.m{background:var(--warm)}.f{background:var(--cold)}
+.pill{display:inline-block;padding:1px 8px;border-radius:2px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.tag{display:inline-block;padding:1px 6px;border:1px solid var(--rule);border-radius:2px;font-size:13px;margin:2px 4px 2px 0;white-space:nowrap;background:var(--soft)}
+.tag.alerta{border-color:var(--brick);color:var(--brick);background:transparent}
+/* filtros */
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{min-height:40px;padding:6px 12px;border:1px solid var(--rule);background:var(--panel);border-radius:20px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vistas .chip{border-color:var(--brick)}
+.barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:14px 0 8px}
+.check{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px;min-height:40px}
+.check input{width:20px;height:20px}
+/* tabela */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700;border-bottom:2px solid var(--ink)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.nome{font-weight:700}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.minibar i,.linha i{display:block}.minibar{display:flex;height:14px;width:100%;min-width:90px;background:var(--rule)}
+/* panorama */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.card{background:var(--panel);padding:18px;border-top:2px solid var(--ink)}
+.linha{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.linha b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linha .n{text-align:right;font-variant-numeric:tabular-nums}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.numeros div{background:var(--panel);padding:12px}
+.numeros b{display:block;font-size:30px;line-height:1.1;font-weight:800}
+/* ficha */
+dialog{width:min(860px,100%);max-height:92vh;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.ficha-top{background:light-dark(#111,#2b2622);color:#f1ede7;padding:20px;position:sticky;top:0;z-index:1}
+.ficha-body{padding:4px 20px 24px}
+.kv{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.contato{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.contato .v{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums}
+.pts td{padding:6px 10px}.pts .p{text-align:right;font-weight:700;white-space:nowrap}
+.pos{color:light-dark(#1f6f43,#6fd39b)}.neg{color:var(--brick)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;font-weight:700;display:none;z-index:10}
+.hide{display:none!important}
+header{padding:18px max(24px,env(safe-area-inset-left,0px)) 0}
+header h1{font-size:clamp(28px,3vw,40px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:end;justify-content:space-between}
+.tempwrap{flex:1 1 420px;max-width:680px}.temp-bar{margin-top:0}
+aside{background:var(--panel);padding:18px 16px;border-bottom:1px solid var(--rule)}
+.aside-t{font-weight:700;margin:0 0 2px}
+aside .filtros{grid-template-columns:repeat(2,minmax(0,1fr))}.largo{grid-column:1/-1}
+aside .chip{font-size:14px;min-height:38px;padding:5px 11px}
+.acoes{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--panel);padding:10px 0}.acoes .btn{flex:1}
+main .band{padding:18px max(16px,2vw)}
+.toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tb-r{display:flex;gap:10px;flex-wrap:wrap}.tb-r>div{width:210px}
+th[data-o]{cursor:pointer;white-space:nowrap}th[data-o]:hover{color:var(--ink)}th[aria-sort]{color:var(--brick)}th[aria-sort]::after{content:" ↓"}
+td .sub{display:block;font-size:13px;color:var(--mute);max-width:26ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.sin{min-width:120px}td.mail{max-width:14ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+@media(min-width:1000px){.layout{display:grid;grid-template-columns:310px minmax(0,1fr);align-items:start}
+ aside{position:sticky;top:0;max-height:100vh;overflow:auto;border-right:1px solid var(--rule);border-bottom:0;padding-bottom:0}
+ .layout.full{grid-template-columns:minmax(0,1fr)}
+ dialog{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(760px,92vw)}
+ #mais summary{display:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section id="trava" class="band">
+  <form id="f-senha" autocomplete="off">
+    <h1>Leads de frota</h1>
+    <p class="mute">Transportadoras, empresas de ônibus e oficinas de hidráulica em Belo Horizonte, Contagem e Betim. Os dados estão cifrados e só abrem com a senha.</p>
+    <label for="senha">Senha</label>
+    <div class="row"><input type="password" id="senha" autocomplete="current-password" required><button class="btn" type="submit">Abrir</button></div>
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="lembrar"> Lembrar neste navegador</label>
+    <div id="prog"><i></i></div>
+    <p id="status" class="small mute">Carregando os dados cifrados…</p>
+  </form>
+</section>
+
+<div id="app" class="hide">
+<header>
+  <div class="top">
+    <div><h1 id="titulo">Leads de frota</h1><p class="mute" id="subtitulo">BH, Contagem e Betim · ARLA 32, lubrificantes e filtros</p></div>
+    <div class="tempwrap"><div class="temp-bar" id="tbar"></div><div class="legend" id="tleg"></div></div>
+  </div>
+  <nav><a href="#lista" id="n-lista">Lista</a><a href="#panorama" id="n-panorama">Panorama</a><a href="#compras" id="n-compras">Compras públicas</a><a href="#como-funciona" id="n-como-funciona">Como funciona</a></nav>
+</header>
+
+<div class="layout">
+<aside id="filtros-band">
+  <p class="aside-t">Vistas prontas</p>
+  <div class="chips vistas" id="vistas" aria-label="Vistas prontas"></div>
+  <details id="mais" open><summary>Filtros</summary>
+    <div class="filtros">
+      <div class="largo"><label for="f-q">Buscar nome, CNPJ, telefone ou rua</label><input type="search" id="f-q" placeholder="ex.: Rodonaves, 3133…"></div>
+      <div class="largo"><label>Temperatura</label><div class="chips" id="temps" aria-label="Temperatura" style="margin:4px 0 0"></div></div>
+      <div><label for="f-seg">Segmento</label><select id="f-seg"></select></div>
+      <div><label for="f-cidade">Cidade</label><select id="f-cidade"></select></div>
+      <div class="largo"><label for="f-bairro">Bairro</label><select id="f-bairro"></select></div>
+      <div><label for="f-porte">Porte</label><select id="f-porte"></select></div>
+      <div><label for="f-cap">Capital social</label><select id="f-cap"><option value="">Qualquer</option><option value="50000">A partir de R$ 50 mil</option><option value="200000">A partir de R$ 200 mil</option><option value="1000000">A partir de R$ 1 milhão</option><option value="10000000">A partir de R$ 10 milhões</option></select></div>
+      <div><label for="f-risco">Risco de crédito</label><select id="f-risco"><option value="">Qualquer</option><option value="ok">Sem dívida ativa</option><option value="baixo">Baixo ou nenhum</option><option value="médio">Médio</option><option value="alto">Alto</option></select></div>
+      <div><label for="f-gat">Gatilho de compra</label><select id="f-gat"><option value="">Qualquer</option><option value="1">Com gatilho recente</option></select></div>
+      <div class="largo"><label for="f-cnae">Atividade (CNAE)</label><select id="f-cnae"></select></div>
+      <div><label for="f-motivo">CNAE do catálogo</label><select id="f-motivo"><option value="">Principal ou secundário</option><option value="principal">Só principal</option><option value="secundário">Só secundário</option></select></div>
+      <div><label for="f-idade">Tempo de empresa</label><select id="f-idade"><option value="">Qualquer</option><option value="3">3 anos ou mais</option><option value="10">10 anos ou mais</option><option value="20">20 anos ou mais</option><option value="-2">Menos de 2 anos</option></select></div>
+      <div class="largo"><label>Sinais (todos precisam valer)</label><div class="chips" id="sinais" aria-label="Sinais" style="margin:4px 0 0"></div></div>
+      <div class="largo">
+        <label class="check"><input type="checkbox" id="f-rj"> Mostrar em recuperação judicial</label>
+        <label class="check"><input type="checkbox" id="f-amp"> Incluir CNAEs de ampliação</label>
+        <label class="check"><input type="checkbox" id="f-uma"> Uma unidade por empresa</label>
+      </div>
+    </div>
+  </details>
+  <div class="acoes"><button class="btn sec" id="b-limpar" type="button">Limpar filtros</button><button class="btn" id="b-copiar" type="button">Copiar CSV</button></div>
+</aside>
+
+<main>
+<section class="band" id="v-lista">
+  <div class="toolbar">
+    <p id="contagem" class="small mute" style="margin:0"></p>
+    <div class="tb-r">
+      <div><label for="f-grupo">Agrupar por</label><select id="f-grupo"><option value="">Sem agrupar</option><option value="cidade">Cidade</option><option value="bairro">Bairro</option><option value="seg">Segmento</option><option value="cnae">Atividade (CNAE)</option><option value="porte">Porte</option><option value="temp">Temperatura</option></select></div>
+      <div><label for="f-ord">Ordenar por</label><select id="f-ord"><option value="score">Pontuação</option><option value="potencial">Potencial (sem contato)</option><option value="tanque">Tanque de diesel</option><option value="arla">Consumo estimado de ARLA</option><option value="onibus">Nº de ônibus</option><option value="capital">Capital social</option><option value="idade">Mais antigas</option><option value="nome">Nome</option></select></div>
+    </div>
+  </div>
+  <div class="scroll" id="tabela"></div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<section class="band hide" id="v-panorama">
+  <div>
+    <p class="small mute">Panorama da lista filtrada ao lado. Clique numa linha para filtrar.</p>
+    <div class="numeros" id="p-numeros"></div>
+    <div class="grade" style="margin-top:18px" id="p-grade"></div>
+  </div>
+</section>
+
+<section class="band hide" id="v-compras">
+  <div>
+    <h2 id="c-titulo">Compras públicas de ARLA 32, lubrificantes e filtros na região metropolitana</h2>
+    <p class="small mute" id="c-sub"></p>
+    <div class="numeros" id="c-numeros"></div>
+    <div class="grade" style="margin-top:18px" id="c-precos"></div>
+    <h3>Quem compra (órgãos públicos da RMBH)</h3>
+    <div class="scroll" id="c-orgaos"></div>
+    <h3>Quem vence (fornecedores com preço homologado)</h3>
+    <div class="scroll" id="c-fornec"></div>
+    <h3>Itens com preço homologado</h3>
+    <div class="scroll" id="c-itens"></div>
+  </div>
+</section>
+
+<section class="band hide" id="v-como-funciona">
+  <div class="wrap" style="max-width:820px">
+    <h2>A temperatura junta perfil, prova de frota e o "por que agora", descontando o risco</h2>
+    <p>Seguimos o modelo de pontuação em dois eixos usado em B2B: <b>perfil</b> (porte, atividade, idade) é separado de <b>evidência</b> (sinais concretos de veículos e consumo). Um terceiro bloco, <b>acesso</b>, mede se dá para falar com a empresa e só serve para ordenar a fila. Dado desconhecido não ganha ponto. Desqualificadores tiram pontos.</p>
+    <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+      <div class="card"><h3 style="margin-top:0">Perfil · até 40</h3><p class="small">CNAE do catálogo como atividade principal +15 (secundária +5) · porte DEMAIS +10, EPP +7, ME +3 · capital ≥ R$ 1 mi +8, ≥ 200 mil +5, ≥ 50 mil +2 · 10+ anos +5, 3+ anos +3 · matriz +2</p></div>
+      <div class="card"><h3 style="margin-top:0">Evidência de frota · até 45</h3><p class="small">Tanque próprio de diesel na ANP +20 (≥ 30 m³ +5) · RNTRC ativo ETC +15, TAC/CTC +10, 5+ anos +5 · ônibus na ANTT: 30+ +25, 10+ +18, 1+ +10 · habilitada ANTT +5 · garagem de ônibus porte DEMAIS +15, EPP +8 · hidráulica: o serviço consome óleo e filtro +10, atividades de caminhão/máquina +10 · 2+ unidades na região +5 · grupo com 2+ empresas na base +3</p></div>
+      <div class="card"><h3 style="margin-top:0">Acesso · até 15</h3><p class="small">Celular (provável WhatsApp) +6 · fixo +4 (+2 se já tem celular) · e-mail próprio +4</p></div>
+      <div class="card"><h3 style="margin-top:0">Gatilhos · até 10</h3><p class="small">Entrou no RNTRC há menos de 1 ano +5 · ganhou ônibus na ANTT desde o mês anterior +5 · abriu filial há menos de 1 ano +4 · tem ônibus fabricados no último ano +3</p></div>
+      <div class="card"><h3 style="margin-top:0">Desqualificadores e risco</h3><p class="small">Recuperação judicial −15 e vira Frio · dívida ativa da União em cobrança ≥ R$ 1 mi −15 (risco alto: no máximo Morno), ≥ R$ 100 mil −8, abaixo disso −3, só negociada −1 · RNTRC suspenso/cancelado −10 · perdeu ônibus −3 · telefone de contador −5 · e-mail de contador −2 · matriz fora da região −3</p></div>
+    </div>
+    <h3>Regra da temperatura</h3>
+    <p><span class="pill q">Quente</span> perfil + evidência ≥ 50 com pelo menos 15 pontos de evidência concreta, ou perfil + evidência ≥ 35 com gatilho de 5+. <span class="pill m">Morno</span> ≥ 30, ou evidência ≥ 15, ou gatilho de 5+. <span class="pill f">Frio</span> o resto. Risco alto nunca é Quente. A falta de telefone não esfria o lead: aparece como "contato a pesquisar".</p>
+    <h3>Como trabalhar cada temperatura</h3>
+    <div class="linha" style="grid-template-columns:7em 1fr"><span class="pill q">Quente</span><span class="small">Primeiro contato em até 2 dias úteis. Cadência curta: ligação, WhatsApp, ligação, visita, em 2 semanas. Objetivo: achar quem cuida da manutenção ou das compras da frota.</span></div>
+    <div class="linha" style="grid-template-columns:7em 1fr"><span class="pill m">Morno</span><span class="small">Cadência de 3 a 4 semanas, com um toque por semana. Qualificar: quantos veículos, quem compra e de quem compra hoje.</span></div>
+    <div class="linha" style="grid-template-columns:7em 1fr"><span class="pill f">Frio</span><span class="small">Não ligar agora. Revisar a cada trimestre com a nova edição da Receita, ou quando aparecer um sinal novo (RNTRC, ônibus, tanque).</span></div>
+    <p class="small mute">Quando houver registro de contatos (versão no Supabase), o engajamento entra como um terceiro eixo que perde força com o tempo: interesse nos últimos 30 dias esquenta o lead, e 90 dias sem resposta devolvem à temperatura de perfil.</p>
+    <h3>De onde vem cada dado</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Fonte</th><th>Edição</th><th>O que dá</th></tr></thead><tbody id="fontes"></tbody></table></div>
+    <h3>Limites desta versão</h3>
+    <ul class="small">
+      <li>Dono e sócios vêm da Receita, que não publica telefone de sócio. O grupo econômico junta empresas da base com o mesmo sócio (nome e documento parcial).</li>
+      <li>O consumo estimado só existe onde há base: ônibus na ANTT (por veículo e ano) ou tanque na ANP (pelo tamanho do tanque). É ordem de grandeza.</li>
+      <li>A frota de ônibus urbano de BH ainda não entrou (a PBH publica a posição dos ônibus, mas sem o nome da operadora junto).</li>
+      <li>Telefone e e-mail são os do cadastro na Receita e podem ser do contador; a ficha avisa quando o número aparece em 3 ou mais empresas. Use os botões de busca no Google e no Maps da ficha para achar o número atual.</li>
+      <li>A base de pontos de abastecimento da ANP é a extração de 13/05/2024, a mais recente publicada.</li>
+      <li>O arquivo de veículos do RNTRC é agregado, sem CNPJ, então não dá o tamanho da frota de cada transportadora. Ônibus urbanos não estão na ANTT, que só cobre linhas interestaduais e fretamento.</li>
+      <li>MEIs (cerca de 36 mil, quase todos caminhoneiros autônomos com um veículo) ficaram fora desta página. Estão no arquivo completo, no computador de origem.</li>
+      <li>O CNAE 3314-7/13 da tabela original é "máquinas-ferramenta". O código de terraplenagem é o 3314-7/17, e é ele que está aqui. A "ampliação" traz CNAEs vizinhos (cargas perigosas, mudanças, fretamento, intermunicipal, tratores), desligados por padrão. "Frota própria" traz concreteiras, coleta de resíduos, distribuidoras de bebidas, terraplenagem, mineração, construção pesada, locação de máquinas e caminhão-pipa, mais qualquer empresa com tanque de diesel na ANP.</li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+</div>
+
+<dialog id="ficha" aria-labelledby="fi-nome"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('pt-BR');
+const brl=v=>v?'R$ '+nf.format(Math.round(v)):'—';
+const TCLS={Quente:'q',Morno:'m',Frio:'f'};
+const TEMPS=['Quente','Morno','Frio'];
+const pill=t=>`<span class="pill ${TCLS[t]}">${esc(t)}</span>`;
+const cnpjF=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+const dataBR=d=>d?d.split('-').reverse().join('/'):'—';
+let L=[],META={},pagina=0;
+const POR_PAG=()=>innerWidth>=1000?100:50;
+const SINAIS=[['anp','Tanque de diesel (ANP)',l=>l.anp&&l.anp.tanque_diesel_m3>0],['rntrc','RNTRC ativo',l=>l.rntrc&&l.rntrc.situacao_rntrc==='ATIVO'],['bus','Ônibus na ANTT',l=>l.onibus>0],['cel','Tem celular',l=>l.contatos.some(c=>c.tipo==='celular'&&!c.repetido_em)],['mail','Tem e-mail',l=>l.contatos.some(c=>c.tipo==='e-mail'&&!c.contador)],['semfone','Contato a pesquisar',l=>!l.fone_util],['multi','2+ unidades',l=>l.unidades>1],['dono','Dono identificado',l=>l.socios.some(s=>s.decide)],['grupo','Grupo econômico',l=>l.grupo_eco.length>0]];
+const PADRAO={q:'',seg:'',cidade:'',bairro:'',porte:'',cnae:'',motivo:'',cap:'',idade:'',risco:'',gat:'',grupo:'',ord:'score',temps:[],sinais:[],rj:false,amp:false,uma:false};
+let F={...PADRAO};
+try{Object.assign(F,JSON.parse(localStorage.getItem('lf-filtros-v2')||'{}'))}catch(e){}
+const salvaF=()=>{try{localStorage.setItem('lf-filtros-v2',JSON.stringify(F))}catch(e){}};
+const VISTAS=[
+  ['Quentes com celular',{temps:['Quente'],sinais:['cel']}],
+  ['Tanque próprio de diesel',{sinais:['anp'],ord:'tanque'}],
+  ['Garagens de ônibus',{seg:'Ônibus',temps:['Quente','Morno']}],
+  ['Hidráulica e máquinas',{seg:'Hidráulica e máquinas',motivo:'principal'}],
+  ['Frota própria (outros setores)',{seg:'Frota própria',temps:['Quente','Morno']}],
+  ['Gatilho recente',{gat:'1',ord:'score'}],
+  ['Maior consumo de ARLA',{ord:'arla',risco:'baixo'}],
+  ['Quentes sem telefone',{temps:['Quente'],sinais:['semfone']}],
+  ['Por bairro',{grupo:'bairro',temps:['Quente','Morno']}],
+];
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)};
+
+/* ---------- carregar e abrir ---------- */
+let pacote=null;
+async function baixar(){
+  const r=await fetch('dados.json');
+  if(!r.ok)throw new Error('não consegui baixar os dados ('+r.status+')');
+  const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),partes=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;partes.push(value);n+=value.length;
+    $('#prog i').style.width=tot?Math.min(100,n/tot*100)+'%':'60%';$('#status').textContent=`Baixando dados cifrados: ${(n/1e6).toFixed(1)} MB`+(tot?` de ${(tot/1e6).toFixed(1)} MB`:'');}
+  const buf=new Uint8Array(n);let o=0;for(const p of partes){buf.set(p,o);o+=p.length}
+  pacote=JSON.parse(new TextDecoder().decode(buf));
+  $('#prog i').style.width='100%';$('#status').textContent='Dados prontos. Digite a senha.';
+}
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function abrir(senha){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
+  const chave=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(pacote.sal),iterations:pacote.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(pacote.iv)},chave,b64(pacote.dados));
+  const txt=await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+const pronto=baixar().catch(e=>{$('#status').textContent='Erro: '+e.message});
+$('#f-senha').addEventListener('submit',async ev=>{
+  ev.preventDefault();await pronto;if(!pacote)return;
+  const s=$('#senha').value;$('#status').textContent='Abrindo…';
+  try{const d=await abrir(s);
+    if($('#lembrar').checked){try{localStorage.setItem('lf-senha',s)}catch(e){}}
+    iniciar(d);
+  }catch(e){$('#status').textContent='Senha incorreta.';$('#senha').select()}
+});
+try{const s=localStorage.getItem('lf-senha');if(s){$('#senha').value=s;$('#lembrar').checked=true;pronto.then(()=>pacote&&abrir(s).then(iniciar).catch(()=>{$('#status').textContent='A senha lembrada não abre mais os dados. Digite a nova.'}))}}catch(e){}
+
+/* ---------- preparar ---------- */
+function iniciar(d){
+  META=d;L=d.leads;
+  for(const l of L){
+    l._s=[l.nome,l.razao,l.fantasia,l.cnpj,l.endereco,l.bairro,...l.contatos.map(c=>(c.digitos||c.valor))].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    l._f={};for(const [k,,fn] of SINAIS)l._f[k]=!!fn(l);
+  }
+  $('#trava').classList.add('hide');$('#app').classList.remove('hide');
+  montaControles();cabecalho();rota();
+}
+function opts(sel,vals,rot,todos){$(sel).innerHTML=`<option value="">${todos}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(rot?rot(v):v)}</option>`).join('')}
+const conta=(arr,fn)=>{const m=new Map();for(const x of arr){const k=fn(x);m.set(k,(m.get(k)||0)+1)}return m};
+function montaControles(){
+  opts('#f-seg',['Transportadoras','Ônibus','Hidráulica e máquinas','Frota própria'],null,'Todos');
+  opts('#f-cidade',['Belo Horizonte','Contagem','Betim'],null,'Todas');
+  opts('#f-porte',['DEMAIS','EPP','ME','NÃO INFORMADO'],v=>({DEMAIS:'Demais (médio/grande)',EPP:'EPP',ME:'ME','NÃO INFORMADO':'Não informado'}[v]),'Todos');
+  const cn=[...conta(L,l=>l.cnae+'|'+l.cnae_desc)].sort();
+  opts('#f-cnae',cn.map(([k])=>k.split('|')[0]),v=>{const k=cn.find(([x])=>x.startsWith(v+'|'))[0].split('|');return k[0].replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' '+k[1]},'Todas');
+  $('#vistas').innerHTML=VISTAS.map((v,i)=>`<button class="chip" type="button" data-v="${i}">${esc(v[0])}</button>`).join('');
+  $('#temps').innerHTML=TEMPS.map(t=>`<button class="chip" type="button" data-t="${t}">${t}</button>`).join('');
+  $('#sinais').innerHTML=SINAIS.map(([k,r])=>`<button class="chip" type="button" data-s="${k}">${esc(r)}</button>`).join('');
+  $('#fontes').innerHTML=[['Receita Federal: dados abertos do CNPJ',META.referencias.receita,'Empresas, CNAE, porte, capital, endereço, bairro, telefones e e-mail'],['ANTT: RNTRC',META.referencias.rntrc,'Transportadora registrada, situação, categoria (ETC empresa, TAC autônomo, CTC cooperativa) e desde quando'],['ANTT: veículos e empresas habilitadas',META.referencias.onibus,'Ônibus por empresa, idade da frota, linha regular e fretamento interestadual'],['ANP: pontos de abastecimento',META.referencias.anp,'Tanque próprio de combustível, capacidade em m³ e onde fica'],['Receita: quadro de sócios',META.referencias.socios,'Dono, sócios, qualificação, desde quando, faixa de idade e grupo econômico'],['PGFN: dívida ativa da União',META.referencias.pgfn,'Dívida em cobrança, negociada e ajuizada (tributos, previdência, FGTS)'],['PNCP: compras públicas',META.referencias.pncp,'Órgãos da RMBH que compram ARLA, lubrificante e filtros, preço homologado e vencedor']].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+  if(innerWidth<1000)$('#mais').open=false;
+  aplicaControles();
+  const liga=(id,k,ev='change')=>$(id).addEventListener(ev,()=>{F[k]=$(id).type==='checkbox'?$(id).checked:$(id).value;if(k==='cidade')F.bairro='';pagina=0;atualiza()});
+  [['#f-risco','risco'],['#f-gat','gat'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord'],['#f-rj','rj'],['#f-amp','amp'],['#f-uma','uma']].forEach(([i,k])=>liga(i,k));
+  let tq;$('#f-q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=$('#f-q').value;pagina=0;atualiza()},180)});
+  $('#temps').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;F.temps=F.temps.includes(t)?F.temps.filter(x=>x!==t):[...F.temps,t];pagina=0;atualiza()});
+  $('#sinais').addEventListener('click',e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(!s)return;F.sinais=F.sinais.includes(s)?F.sinais.filter(x=>x!==s):[...F.sinais,s];pagina=0;atualiza()});
+  $('#vistas').addEventListener('click',e=>{const i=e.target.closest('[data-v]')?.dataset.v;if(i==null)return;F={...PADRAO,...VISTAS[i][1]};pagina=0;if(location.hash!=='#lista'&&!F.grupo)location.hash='lista';atualiza()});
+  $('#b-limpar').addEventListener('click',()=>{F={...PADRAO};pagina=0;atualiza()});
+  $('#b-copiar').addEventListener('click',copiaCSV);
+  $('#tabela').addEventListener('click',e=>{const o=e.target.closest('th[data-o]');if(o){F.ord=o.dataset.o;pagina=0;atualiza();return}const g=e.target.closest('[data-g]');if(g){filtraGrupo(g.dataset.g);return}const r=e.target.closest('[data-i]');if(r)abreFicha(+r.dataset.i)});
+  $('#tabela').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('[data-i],[data-g]');if(r)r.click()}});
+  $('#p-grade').addEventListener('click',e=>{const g=e.target.closest('[data-pg]');if(!g)return;const [k,v,c]=g.dataset.pg.split('§');if(k==='bairro'){F.cidade=c;F.bairro=v}else if(k==='temps')F.temps=[v];else F[k]=v;pagina=0;location.hash='lista';atualiza()});
+  $('#pager').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;pagina=+p.dataset.p;atualiza();$('#v-lista').scrollIntoView()});
+  addEventListener('hashchange',rota);
+}
+function aplicaControles(){
+  const cid=F.cidade;const bs=[...conta(L.filter(l=>!cid||l.cidade===cid),l=>l.bairro)].filter(([b])=>b).sort((a,b)=>a[0].localeCompare(b[0],'pt'));
+  opts('#f-bairro',bs.map(b=>b[0]),v=>v+' ('+nf.format(bs.find(b=>b[0]===v)[1])+')',cid?'Todos os bairros':'Todos (escolha a cidade para listar só os dela)');
+  for(const [i,k] of [['#f-risco','risco'],['#f-gat','gat'],['#f-q','q'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord']])$(i).value=F[k];
+  for(const [i,k] of [['#f-rj','rj'],['#f-amp','amp'],['#f-uma','uma']])$(i).checked=F[k];
+  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',F.temps.includes(b.dataset.t)));
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',F.sinais.includes(b.dataset.s)));
+  document.querySelectorAll('[data-v]').forEach(b=>{const v=VISTAS[b.dataset.v][1];b.setAttribute('aria-pressed',JSON.stringify({...PADRAO,...v})===JSON.stringify(F))});
+}
+
+/* ---------- filtrar ---------- */
+function filtra(){
+  const q=F.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const qd=q.replace(/\D/g,'');
+  let r=L.filter(l=>(F.rj||!l.rj)&&(F.amp||l.grupo!=='ampliação')&&(!F.risco||(F.risco==='ok'?l.risco==='sem registro':F.risco==='baixo'?(l.risco==='sem registro'||l.risco==='baixo'):l.risco===F.risco))&&(!F.gat||l.gatilho>0)&&(!F.seg||l.seg===F.seg)&&(!F.cidade||l.cidade===F.cidade)&&(!F.bairro||l.bairro===F.bairro)&&(!F.porte||l.porte===F.porte)&&(!F.cnae||l.cnae===F.cnae)&&(!F.motivo||l.motivo===F.motivo)&&(!F.cap||l.capital>=+F.cap)&&(!F.idade||(+F.idade<0?(l.idade!=null&&l.idade<-F.idade):(l.idade!=null&&l.idade>=+F.idade)))&&(!F.temps.length||F.temps.includes(l.temp))&&F.sinais.every(s=>l._f[s])&&(!q||l._s.includes(q)||(qd.length>=4&&l._s.includes(qd))));
+  if(F.uma){const m=new Map();for(const l of r){const a=m.get(l.raiz);if(!a||l.score>a.score)m.set(l.raiz,l)}r=r.filter(l=>m.get(l.raiz)===l)}
+  const O={score:(a,b)=>b.score-a.score,potencial:(a,b)=>b.potencial-a.potencial,tanque:(a,b)=>((b.anp?.tanque_diesel_m3)||0)-((a.anp?.tanque_diesel_m3)||0),onibus:(a,b)=>b.onibus-a.onibus,arla:(a,b)=>((b.consumo?.arla)||0)-((a.consumo?.arla)||0),capital:(a,b)=>b.capital-a.capital,idade:(a,b)=>(b.idade??-1)-(a.idade??-1),nome:(a,b)=>a.nome.localeCompare(b.nome,'pt')};
+  return r.sort((a,b)=>O[F.ord](a,b)||b.score-a.score);
+}
+const chaveG={cidade:l=>l.cidade,bairro:l=>l.cidade+'§'+(l.bairro||'Sem bairro'),seg:l=>l.seg,cnae:l=>l.cnae,porte:l=>l.porte,temp:l=>l.temp};
+const rotG=(g,k)=>g==='bairro'?k.split('§').reverse().join(' · '):g==='cnae'?k.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' '+(L.find(l=>l.cnae===k)?.cnae_desc||''):g==='porte'?{DEMAIS:'Demais (médio/grande)'}[k]||k:k;
+function filtraGrupo(k){const g=F.grupo;if(g==='bairro'){const [c,b]=k.split('§');F.cidade=c;F.bairro=b==='Sem bairro'?'':b}else if(g==='temp')F.temps=[k];else F[g]=k;F.grupo='';pagina=0;atualiza()}
+const mini=(q,m,f)=>{const t=q+m+f||1;return `<div class="minibar" aria-hidden="true"><i class="q" style="width:${q/t*100}%"></i><i class="m" style="width:${m/t*100}%"></i><i class="f" style="width:${f/t*100}%"></i></div>`};
+
+/* ---------- desenhar ---------- */
+let R=[];
+function atualiza(){salvaF();aplicaControles();R=filtra();cabecalho();desenhaLista();if(!$('#v-panorama').classList.contains('hide'))desenhaPanorama()}
+function cabecalho(){
+  const base=R,c=conta(base,l=>l.temp),q=c.get('Quente')||0,m=c.get('Morno')||0,f=c.get('Frio')||0,t=q+m+f||1;
+  $('#titulo').textContent=`${nf.format(q)} leads quentes${filtrado()?' neste filtro':' em BH, Contagem e Betim'}`;
+  $('#subtitulo').textContent=`${nf.format(base.length)} estabelecimentos${filtrado()?' no filtro':''} · ARLA 32, lubrificantes e filtros · dados de ${dataBR(META.gerado_em)}`;
+  $('#tbar').innerHTML=[['Quente',q,'q'],['Morno',m,'m'],['Frio',f,'f']].map(([n,v,k])=>v?`<span class="${k}" style="width:${v/t*100}%">${v/t>.08?nf.format(v):''}</span>`:'').join('');
+  $('#tleg').innerHTML=[['Quente',q,'q'],['Morno',m,'m'],['Frio',f,'f']].map(([n,v,k])=>`<span><span class="pill ${k}">${n}</span> ${nf.format(v)} (${Math.round(v/t*100)}%)</span>`).join('');
+}
+const filtrado=()=>JSON.stringify({...F,ord:'',grupo:''})!==JSON.stringify({...PADRAO,ord:'',grupo:''});
+function sinaisHtml(l){const s=[];
+  if(l.anp&&l.anp.tanque_diesel_m3>0)s.push(`Tanque ${nf.format(l.anp.tanque_diesel_m3)} m³`);
+  if(l.rntrc)s.push(l.rntrc.situacao_rntrc==='ATIVO'?'RNTRC '+l.rntrc.categoria_transportador:'<span class="tag alerta">RNTRC '+esc(l.rntrc.situacao_rntrc.toLowerCase())+'</span>');
+  if(l.onibus)s.push(`${l.onibus} ônibus`);
+  if(l.unidades>1)s.push(`${l.unidades} unidades`);
+  if(l.consumo&&l.consumo.arla)s.push(`ARLA ~${nf.format(l.consumo.arla)} L/mês`);
+  if(l.grupo_eco.length)s.push(`Grupo: ${l.grupo_eco.length+1} empresas`);
+  let h=s.map(x=>x.startsWith('<')?x:`<span class="tag">${esc(x)}</span>`).join('');
+  if(l.rj)h+='<span class="tag alerta">Recuperação judicial</span>';
+  if(l.matriz_fora)h+='<span class="tag alerta">Matriz fora</span>';
+  if(l.gatilho>0)h+='<span class="tag" style="border-color:var(--warm);color:var(--warm);background:transparent">Gatilho recente</span>';
+  if(l.risco==='alto'||l.risco==='médio')h+=`<span class="tag alerta">Risco ${esc(l.risco)}</span>`;
+  if(l.fornecedor_publico&&l.fornecedor_publico.length)h+='<span class="tag alerta">Fornecedor (concorrente?)</span>';
+  return h;}
+const dono=l=>{const s=l.socios.find(s=>s.decide&&s.tipo==='pessoa')||l.socios.find(s=>s.tipo==='pessoa');return s?s.nome:''};
+function foneHtml(l){const c=l.contatos.find(c=>c.tipo==='celular'&&!c.repetido_em)||l.contatos.find(c=>(c.tipo==='fixo'||c.tipo==='celular')&&!c.repetido_em);
+  return c?`${esc(c.valor)}<br><span class="small mute">${c.tipo==='celular'?'celular':'fixo'}</span>`:'<span class="small" style="color:var(--brick)">pesquisar</span>';}
+function desenhaLista(){
+  $('#contagem').textContent=`${nf.format(R.length)} estabelecimentos${F.uma?' (uma unidade por empresa)':''}. Clique numa linha para abrir a ficha.`;
+  if(F.grupo){
+    const m=new Map();for(const l of R){const k=chaveG[F.grupo](l);const a=m.get(k)||{n:0,Quente:0,Morno:0,Frio:0};a.n++;a[l.temp]++;m.set(k,a)}
+    const g=[...m].sort((a,b)=>b[1].Quente-a[1].Quente||b[1].n-a[1].n);
+    $('#tabela').innerHTML=`<table class="stack"><thead><tr><th>${esc($('#f-grupo').selectedOptions[0].text)}</th><th>Total</th><th>Quentes</th><th>Mornos</th><th>Frios</th><th>Distribuição</th></tr></thead><tbody>${g.map(([k,a])=>`<tr data-g="${esc(k)}" tabindex="0"><td class="nome">${esc(rotG(F.grupo,k))}</td><td class="n">${nf.format(a.n)}</td><td class="n">${nf.format(a.Quente)}</td><td class="n">${nf.format(a.Morno)}</td><td class="n">${nf.format(a.Frio)}</td><td>${mini(a.Quente,a.Morno,a.Frio)}</td></tr>`).join('')}</tbody></table>`;
+    $('#pager').innerHTML=`<span class="small mute">${nf.format(g.length)} grupos. Clique para ver as empresas.</span>`;return;
+  }
+  const pp=POR_PAG(),tot=Math.ceil(R.length/pp)||1;pagina=Math.min(pagina,tot-1);
+  const P=R.slice(pagina*pp,(pagina+1)*pp);
+  const th=(o,t)=>`<th data-o="${o}"${F.ord===o?' aria-sort="descending"':''}>${t}</th>`;
+  const mail=l=>{const c=l.contatos.find(c=>c.tipo==='e-mail');return c?`<span title="${esc(c.valor)}"${c.contador?' style="color:var(--mute)"':''}>${esc(c.valor)}</span>`:''};
+  const cod=c=>c.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3');
+  $('#tabela').innerHTML=P.length?`<table class="stack"><thead><tr>${th('score','Temperatura')}${th('nome','Empresa')}${th('capital','Porte e capital')}<th>Cidade e bairro</th>${th('tanque','Sinais de frota')}<th>Telefone</th><th>E-mail</th></tr></thead><tbody>${P.map(l=>`<tr data-i="${L.indexOf(l)}" tabindex="0"><td class="n">${pill(l.temp)} <b>${l.score}</b></td><td><span class="nome">${esc(l.nome)}</span><span class="sub" title="${esc(l.cnae_desc)}">${esc(l.seg)} · ${esc(cod(l.cnae))}${l.motivo==='secundário'?' secundário':l.motivo==='ANP'?' (via ANP)':''} · ${esc(l.mf.toLowerCase())}</span>${dono(l)?`<span class="sub">Dono/administrador: ${esc(dono(l))}</span>`:''}</td><td>${esc(l.porte==='DEMAIS'?'Demais':l.porte)}<span class="sub">${esc(brl(l.capital))}</span></td><td>${esc(l.cidade)}<span class="sub">${esc(l.bairro)}</span></td><td class="sin">${sinaisHtml(l)}</td><td class="n">${foneHtml(l)}</td><td class="mail">${mail(l)}</td></tr>`).join('')}</tbody></table>`:'<p class="card">Nenhuma empresa com esses filtros. <button class="btn sec" type="button" onclick="document.getElementById(\'b-limpar\').click()">Limpar filtros</button></p>';
+  $('#pager').innerHTML=tot>1?`<button class="btn sec" type="button" data-p="${Math.max(0,pagina-1)}" ${pagina?'':'disabled'}>Anterior</button><span class="small">Página ${pagina+1} de ${nf.format(tot)}</span><button class="btn sec" type="button" data-p="${Math.min(tot-1,pagina+1)}" ${pagina<tot-1?'':'disabled'}>Próxima</button>`:'';
+}
+function barras(titulo,chave,linhas,lim){
+  const max=Math.max(1,...linhas.map(x=>x.n));
+  return `<div class="card"><h3 style="margin-top:0">${esc(titulo)}</h3>${linhas.slice(0,lim||99).map(x=>`<div class="linha" data-pg="${esc(chave+'§'+x.v+'§'+(x.c||''))}" style="cursor:pointer" title="${esc(x.r)}"><b>${esc(x.r)}</b><div style="display:flex;height:16px;width:${x.n/max*100}%">${['q','m','f'].map((k,i)=>`<i class="${k}" style="width:${x.t[i]/(x.n||1)*100}%"></i>`).join('')}</div><span class="n">${nf.format(x.n)}</span></div>`).join('')}</div>`;
+}
+function agrega(fn,rot){const m=new Map();for(const l of R){const k=fn(l);if(k==null)continue;const a=m.get(k)||{v:k,r:rot?rot(k):k,n:0,t:[0,0,0]};a.n++;a.t[TEMPS.indexOf(l.temp)]++;m.set(k,a)}return [...m.values()]}
+function desenhaPanorama(){
+  const n=k=>R.filter(l=>l._f[k]).length,emp=new Set(R.map(l=>l.raiz)).size;
+  $('#p-numeros').innerHTML=[[nf.format(R.length),'estabelecimentos'],[nf.format(emp),'empresas (raiz do CNPJ)'],[nf.format(n('anp')),'com tanque próprio de diesel'],[nf.format(n('rntrc')),'com RNTRC ativo'],[nf.format(n('bus')),'com ônibus na ANTT'],[nf.format(n('cel')),'com celular próprio'],[nf.format(n('semfone')),'com contato a pesquisar'],[nf.format(R.filter(l=>l.gatilho>0).length),'com gatilho recente'],[nf.format(R.filter(l=>l.risco==='alto'||l.risco==='médio').length),'com risco médio ou alto'],[nf.format(R.reduce((t,l)=>t+((l.consumo&&l.consumo.arla)||0),0)),'litros de ARLA/mês estimados (onde há base)']].map(([v,r])=>`<div><b>${v}</b><span class="small mute">${r}</span></div>`).join('');
+  const quentes=x=>x.sort((a,b)=>b.t[0]-a.t[0]||b.n-a.n);
+  const bairros=agrega(l=>l.bairro?l.cidade+'§'+l.bairro:null).map(x=>{const [c,b]=x.v.split('§');return {...x,v:b,c,r:b+' · '+c}});
+  $('#p-grade').innerHTML=[
+    barras('Por segmento','seg',quentes(agrega(l=>l.seg))),
+    barras('Por cidade','cidade',quentes(agrega(l=>l.cidade))),
+    barras('Bairros com mais quentes','bairro',quentes(bairros),20),
+    barras('Por porte','porte',quentes(agrega(l=>l.porte,k=>({DEMAIS:'Demais (médio/grande)','NÃO INFORMADO':'Não informado'}[k]||k)))),
+    barras('Por atividade (CNAE)','cnae',quentes(agrega(l=>l.cnae,k=>{const d=L.find(l=>l.cnae===k)?.cnae_desc||'';return k.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' '+d}))),
+    barras('Por temperatura','temps',agrega(l=>l.temp).sort((a,b)=>TEMPS.indexOf(a.v)-TEMPS.indexOf(b.v))),
+    barras('Por risco de crédito (PGFN)','risco',agrega(l=>l.risco==='sem registro'?'ok':l.risco,k=>({ok:'Sem dívida ativa',baixo:'Baixo',médio:'Médio',alto:'Alto'}[k])).sort((a,b)=>['ok','baixo','médio','alto'].indexOf(a.v)-['ok','baixo','médio','alto'].indexOf(b.v))),
+  ].join('');
+}
+function rota(){
+  const v=['lista','panorama','compras','como-funciona'].includes(location.hash.slice(1))?location.hash.slice(1):'lista';
+  for(const k of ['lista','panorama','compras','como-funciona']){$('#v-'+k).classList.toggle('hide',k!==v);const a=$('#n-'+k);v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  const cheio=v==='como-funciona'||v==='compras';$('#filtros-band').classList.toggle('hide',cheio);$('.layout').classList.toggle('full',cheio);if(v==='compras'&&META.compras_publicas)desenhaCompras();
+  if(L.length)atualiza();
+}
+
+/* ---------- ficha ---------- */
+const QUEM={'Frota própria':'gerente de frota, de manutenção ou de suprimentos (a frota é meio, não o negócio)','Transportadoras':'gerente de frota ou de manutenção; em empresa menor, o dono ou o encarregado da oficina','Ônibus':'gerente de manutenção ou da garagem; compras em empresa grande','Hidráulica e máquinas':'o dono ou o chefe de oficina, que costuma comprar direto'};
+const OFERTA={'Frota própria':'ARLA 32, lubrificante diesel e filtros para caminhões e máquinas próprios','Transportadoras':'ARLA 32 (caminhões Euro 5/P7 em diante), lubrificante para motor diesel e filtros','Ônibus':'ARLA 32, lubrificante diesel, filtros e líquido de arrefecimento','Hidráulica e máquinas':'óleo hidráulico e filtros hidráulicos; lubrificante diesel para máquinas pesadas'};
+function abreFicha(i){
+  const l=L[i],d=$('#ficha'),q=encodeURIComponent;
+  const busca=`${l.nome} ${l.cidade}`,end=`${l.endereco}, ${l.bairro}, ${l.cidade} - MG`;
+  const contatos=l.contatos.map(c=>{const dig=(c.digitos||'');const wa=c.tipo==='celular'?`<a class="btn sec" href="https://wa.me/55${dig}" target="_blank" rel="noopener">WhatsApp</a>`:'';
+    const lig=dig?`<a class="btn sec" href="tel:+55${dig}">Ligar</a>`:'';const em=c.tipo==='e-mail'?`<a class="btn sec" href="mailto:${esc(c.valor)}">E-mail</a>`:'';
+    return `<div class="contato"><div style="flex:1 1 220px"><span class="v">${esc(c.valor)}</span><br><span class="small mute">${esc(c.tipo)} · ${esc(c.fonte)}, ${esc(c.data)}</span>${c.repetido_em?`<br><span class="tag alerta">Aparece em ${c.repetido_em} empresas: provável contador</span>`:''}${c.contador?'<br><span class="tag alerta">Parece e-mail de contador/escritório</span>':''}</div>${wa}${lig}${em}<button class="btn sec" type="button" data-copia="${esc(c.valor)}">Copiar</button></div>`}).join('')||'<p class="mute">Sem telefone nem e-mail na Receita.</p>';
+  const blocos=['Perfil','Evidência','Gatilho','Acesso','Desqualificador'];
+  const pts=blocos.map(b=>{const it=l.pontos.filter(p=>p[0]===b);return it.length?`<tr><td colspan="2" class="small mute" style="padding-top:12px"><b>${b==='Evidência'?'Evidência de frota':b==='Desqualificador'?'Desqualificadores e risco':b==='Gatilho'?'Gatilhos (por que agora)':b}</b></td></tr>`+it.map(p=>`<tr><td>${esc(p[1])}</td><td class="p ${p[2]<0?'neg':'pos'}">${p[2]>0?'+':''}${p[2]}</td></tr>`).join(''):''}).join('');
+  const kv=a=>`<dl class="kv">${a.filter(x=>x[1]!==''&&x[1]!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
+  const rn=l.rntrc,an=l.anp;
+  d.innerHTML=`<div class="ficha-top"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2 id="fi-nome" style="margin:0">${esc(l.nome)}</h2><p class="mute small" style="margin:4px 0 0">${esc(l.razao)} · CNPJ ${esc(cnpjF(l.cnpj))} · ${esc(l.mf.toLowerCase())}</p></div><button class="btn sec" type="button" id="fi-fechar" style="color:inherit;border-color:currentColor">Fechar</button></div>
+  <p style="margin:12px 0 0">${pill(l.temp)} <b>${l.score} pontos</b> <span class="mute small">· potencial ${l.potencial} · evidência ${l.evidencia}</span></p></div>
+  <div class="ficha-body">
+  <h3>Abordagem</h3><p class="small"><b>Quem procurar:</b> ${esc(QUEM[l.seg])}.<br><b>O que oferecer:</b> ${esc(OFERTA[l.seg])}.${l.rj?'<br><b style="color:var(--brick)">Em recuperação judicial: vender só à vista ou com garantia.</b>':''}${l.matriz_fora?'<br><b>A matriz fica fora da região:</b> a compra pode ser feita pela sede; peça o contato de compras.':''}</p>
+  <h3>Contatos</h3>${contatos}
+  <p class="small" style="margin-top:10px"><b>Achar mais contatos:</b> <a href="https://www.google.com/maps/search/?api=1&query=${q(l.nome+' '+end)}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.google.com/search?q=${q(busca+' telefone')}" target="_blank" rel="noopener">Google</a> · <a href="https://www.google.com/search?q=${q('site:instagram.com '+busca)}" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.google.com/search?q=${q('site:linkedin.com '+l.razao)}" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cnpj.biz/${l.cnpj}" target="_blank" rel="noopener">CNPJ.biz</a></p>
+  <h3>Dono, sócios e administradores</h3>${l.socios.length?`<div class="scroll"><table class="pts"><tbody>${l.socios.map(s=>`<tr><td><b>${esc(s.nome)}</b>${s.decide?' <span class="tag">decide</span>':''}<br><span class="small mute">${esc(s.qualificacao)}${s.entrada?' desde '+esc(dataBR(s.entrada)):''}${s.faixa?' · '+esc(s.faixa):''}${s.tipo==='empresa'?' · sócio pessoa jurídica':''}</span></td><td class="small mute" style="text-align:right">${s.outras_empresas>0?`sócio de mais ${nf.format(s.outras_empresas)} empresa${s.outras_empresas>1?'s':''} no Brasil`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small mute">Sem quadro de sócios na Receita (comum em empresário individual).</p>'}
+  ${l.grupo_eco.length?`<h3>Grupo econômico</h3><p class="small">Empresas da base com sócio em comum:</p>${l.grupo_eco.map(r=>{const o=L.find(x=>x.raiz===r);return o?`<p><button class="btn sec" type="button" data-abre="${L.indexOf(o)}">${esc(o.nome)}</button> <span class="small mute">${esc(o.seg)} · ${esc(o.cidade)} · ${esc(o.temp)} ${o.score}</span></p>`:''}).join('')}`:''}
+  <h3>Risco de crédito</h3>${l.divida?kv([['Dívida ativa em cobrança',brl(l.divida.em_cobranca)],['Negociada ou garantida',brl(l.divida.negociada)],['Ajuizada',brl(l.divida.ajuizada)],['Inscrições',l.divida.inscricoes],['Origem',l.divida.origens.join(', ')]]):`<p class="small">${l.rj?'Em recuperação judicial.':'Sem inscrição em dívida ativa da União (PGFN, 3º tri/2026).'}</p>`}<p class="small mute">Risco: <b>${esc(l.risco)}</b>. Para os quentes, confira também protestos (consulta gratuita em protestos.com.br).</p>
+  ${l.consumo?`<h3>Consumo estimado</h3>${kv([['ARLA 32',`~${nf.format(l.consumo.arla)} litros/mês`],['Lubrificante',`~${nf.format(l.consumo.lub)} litros/mês`],['Como foi calculado',l.consumo.base]])}<p class="small mute">Ordem de grandeza para priorizar, não para proposta. Confirme na primeira conversa.</p>`:''}
+  ${l.fornecedor_publico&&l.fornecedor_publico.length?`<p class="small"><span class="tag alerta">Vende ${esc(l.fornecedor_publico.join(', '))} para órgãos públicos</span> Pode ser concorrente ou parceiro de distribuição.</p>`:''}
+  <h3>Por que essa pontuação</h3><div class="scroll"><table class="pts"><tbody>${pts}<tr><td><b>Total</b> (de 0 a 100)</td><td class="p">${l.score}</td></tr></tbody></table></div>
+  <h3>Frota</h3>${kv([
+    ['RNTRC (ANTT)',rn?`${rn.situacao_rntrc} · ${rn.categoria_transportador} · nº ${rn.numero_rntrc} · desde ${rn.data_primeiro_cadastro}`:'Não encontrado'],
+    ['Ônibus na ANTT',l.onibus?`${l.onibus}${l.idade_frota!=null?' · idade média '+String(l.idade_frota).replace('.',',')+' anos':''} · ${l.onibus_p7} de 2012 em diante (usam ARLA) · ${l.onibus_p8} de 2023 em diante`:''],
+    ['Marcas dos ônibus',l.marcas&&l.marcas.length?l.marcas.map(m=>m[0]+' ('+m[1]+')').join(', '):''],
+    ['Habilitação ANTT',l.antt_hab.join(', ')],
+    ['Ponto de abastecimento (ANP)',an?`${an.instalacoes} instalação(ões) · diesel em MG ${nf.format(an.tanque_diesel_m3)} m³${an.tanque_br>an.tanque_diesel_m3?' (Brasil: '+nf.format(an.tanque_br)+' m³)':''} · ${an.municipios.slice(0,8).join(', ')}${an.municipios.length>8?' e mais '+(an.municipios.length-8):''}`:'Não encontrado'],
+    ['Combustíveis no tanque',an?an.combustiveis.join(', '):''],
+    ['Unidades na região',l.unidades],
+  ])}
+  <h3>Empresa</h3>${kv([
+    ['Atividade que trouxe o lead',`${l.cnae.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')} ${l.cnae_desc} (${l.motivo}${l.grupo==='ampliação'?', ampliação':''})`],
+    ['CNAE principal',`${l.cnae_pri.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')} ${l.cnae_pri_desc}`],
+    ['CNAEs secundários',l.cnaes_sec?l.cnaes_sec.split(',').length+' códigos: '+l.cnaes_sec.split(',').map(c=>c.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')).join(', '):''],
+    ['Porte',l.porte],['Natureza jurídica',l.natureza],['Capital social',brl(l.capital)],
+    ['Abertura',`${dataBR(l.abertura)}${l.idade!=null?' ('+Math.floor(l.idade)+' anos)':''}`],
+    ['Simples Nacional',l.simples==='S'?'Sim':l.simples==='N'?'Não':''],
+    ['Endereço',`${l.endereco}, ${l.bairro}, ${l.cidade} - MG, CEP ${l.cep.replace(/^(\d{5})(\d{3})$/,'$1-$2')}`],
+  ])}
+  </div>`;
+  if(!d.open)d.showModal();d.scrollTop=0;
+  $('#fi-fechar').onclick=()=>d.close();
+  d.onclick=e=>{const c=e.target.closest('[data-copia]'),ab=e.target.closest('[data-abre]');if(c)copia(c.dataset.copia,'Copiado');else if(ab)abreFicha(+ab.dataset.abre);else if(e.target===d)d.close()};
+}
+function desenhaCompras(){
+  const C=META.compras_publicas.compras||[],nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const its=[];for(const c of C)for(const it of c.itens)for(const r of (it.resultados.length?it.resultados:[null]))its.push({c,it,r});
+  const comPreco=its.filter(x=>x.r&&x.r.valor_homologado);
+  $('#c-sub').textContent=`Editais e atas publicados no PNCP desde ${dataBR(META.compras_publicas.desde)} por órgãos dos 34 municípios da Região Metropolitana de BH. Fonte oficial; preço por unidade do edital.`;
+  const orgs=new Map();for(const c of C){const o=orgs.get(c.cnpj)||{nome:c.orgao,mun:c.municipio,n:0,ult:'',cats:new Set(),valor:0,link:c.link};o.n++;if(c.data>o.ult){o.ult=c.data;o.link=c.link}for(const it of c.itens){o.cats.add(it.categoria);o.valor+=(it.quantidade||0)*(it.valor_estimado||0)}orgs.set(c.cnpj,o)}
+  $('#c-numeros').innerHTML=[[nf.format(C.length),'compras com itens do nosso interesse'],[nf.format(orgs.size),'órgãos compradores'],[nf.format(comPreco.length),'itens com preço homologado'],['R$ '+nf.format(Math.round([...orgs.values()].reduce((t,o)=>t+o.valor,0))),'valor estimado somado dos itens']].map(([v,r])=>`<div><b>${v}</b><span class="small mute">${r}</span></div>`).join('');
+  const litro=u=>/^(l|lt|lts|litro|litros)\b/i.test((u||'').trim());
+  const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+  $('#c-precos').innerHTML=['ARLA 32','Lubrificantes','Óleo hidráulico','Filtros','Arrefecimento'].map(cat=>{const v=comPreco.filter(x=>x.it.categoria===cat&&(cat==='Filtros'||litro(x.it.unidade))).map(x=>x.r.valor_homologado).filter(v=>v>0&&v<10000);
+    return `<div class="card"><h3 style="margin-top:0">${esc(cat)}${cat==='Filtros'?' (por unidade)':' (por litro)'}</h3>${v.length?`<div class="numeros"><div><b>R$ ${nf2.format(med(v))}</b><span class="small mute">mediana</span></div><div><b>R$ ${nf2.format(Math.min(...v))}</b><span class="small mute">menor</span></div><div><b>R$ ${nf2.format(Math.max(...v))}</b><span class="small mute">maior</span></div></div><p class="small mute" style="margin-top:8px">${v.length} preços homologados${cat==='Filtros'?'; filtros variam muito por modelo':''}.</p>`:'<p class="small mute">Sem preço homologado em litro no período.</p>'}</div>`}).join('');
+  const O=[...orgs.values()].sort((a,b)=>b.ult.localeCompare(a.ult));
+  $('#c-orgaos').innerHTML=`<table class="stack"><thead><tr><th>Órgão</th><th>Município</th><th>Última compra</th><th>Compras</th><th>Itens</th><th>Valor estimado</th><th>Edital</th></tr></thead><tbody>${O.map(o=>`<tr><td class="nome">${esc(o.nome)}</td><td>${esc(o.mun)}</td><td class="n">${esc(dataBR(o.ult))}</td><td class="n">${o.n}</td><td>${esc([...o.cats].join(', '))}</td><td class="n">R$ ${nf.format(Math.round(o.valor))}</td><td><a href="${esc(o.link)}" target="_blank" rel="noopener">PNCP</a></td></tr>`).join('')}</tbody></table>`;
+  const fm=new Map();for(const x of comPreco){const k=x.r.cnpj_fornecedor||x.r.fornecedor;const f=fm.get(k)||{nome:x.r.fornecedor,cnpj:x.r.cnpj_fornecedor,n:0,cats:new Set(),orgs:new Set()};f.n++;f.cats.add(x.it.categoria);f.orgs.add(x.c.orgao);fm.set(k,f)}
+  $('#c-fornec').innerHTML=`<table class="stack"><thead><tr><th>Fornecedor</th><th>CNPJ</th><th>Itens ganhos</th><th>Órgãos</th><th>O quê</th></tr></thead><tbody>${[...fm.values()].sort((a,b)=>b.n-a.n).slice(0,40).map(f=>`<tr><td class="nome">${esc(f.nome)}</td><td class="n">${esc(f.cnpj&&f.cnpj.length===14?cnpjF(f.cnpj):f.cnpj||'')}</td><td class="n">${f.n}</td><td class="n">${f.orgs.size}</td><td>${esc([...f.cats].join(', '))}</td></tr>`).join('')}</tbody></table>`;
+  $('#c-itens').innerHTML=`<table class="stack"><thead><tr><th>Data</th><th>Órgão</th><th>Item</th><th>Qtd.</th><th>Preço</th><th>Vencedor</th></tr></thead><tbody>${comPreco.sort((a,b)=>(b.r.data||b.c.data).localeCompare(a.r.data||a.c.data)).slice(0,200).map(x=>`<tr><td class="n">${esc(dataBR(x.r.data||x.c.data))}</td><td>${esc(x.c.orgao)}<span class="sub">${esc(x.c.municipio)}</span></td><td>${esc(x.it.categoria)}<span class="sub" title="${esc(x.it.descricao)}">${esc(x.it.descricao)}</span></td><td class="n">${nf.format(x.r.quantidade||x.it.quantidade||0)} ${esc(x.it.unidade||'')}</td><td class="n">R$ ${nf2.format(x.r.valor_homologado)}</td><td>${esc(x.r.fornecedor||'')}</td></tr>`).join('')}</tbody></table><p class="small mute">Mostrando os 200 mais recentes.</p>`;
+}
+async function copia(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('O navegador bloqueou a cópia')}}
+function copiaCSV(){
+  const cel=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const cab=['Temperatura','Pontos','Nome','Razão social','CNPJ','Segmento','CNAE','Atividade','Porte','Capital','Cidade','Bairro','Endereço','CEP','Telefone 1','Telefone 2','E-mail','RNTRC','Ônibus','Tanque diesel m³','Dono/administrador','Risco','Dívida em cobrança','ARLA estimado L/mês','Gatilho','Explicação'];
+  const linhas=R.map(l=>{const t=l.contatos.filter(c=>c.digitos).map(c=>c.valor+(c.repetido_em?' (repetido)':''));const em=l.contatos.find(c=>c.tipo==='e-mail');
+    return [l.temp,l.score,l.nome,l.razao,cnpjF(l.cnpj),l.seg,l.cnae,l.cnae_desc,l.porte,Math.round(l.capital),l.cidade,l.bairro,l.endereco,l.cep,t[0]||'',t[1]||'',em?em.valor:'',l.rntrc?l.rntrc.situacao_rntrc+' '+l.rntrc.categoria_transportador:'',l.onibus||'',l.anp?l.anp.tanque_diesel_m3:'',dono(l),l.risco,l.divida?Math.round(l.divida.em_cobranca):'',l.consumo?l.consumo.arla:'',l.gatilho||'',l.pontos.map(p=>p[1]+' ('+(p[2]>0?'+':'')+p[2]+')').join(' | ')].map(cel).join(';')});
+  copia([cab.map(cel).join(';'),...linhas].join('\n'),`${nf.format(R.length)} linhas copiadas. Cole numa planilha.`);
+}
+}
+</script>
+</body>
+</html>
