@@ -121,7 +121,7 @@ td.sin{min-width:120px}td.mail{max-width:14ch;overflow:hidden;text-overflow:elli
     <h1>Leads de frota</h1>
     <p class="mute">Transportadoras, empresas de ônibus e oficinas de hidráulica em Belo Horizonte, Contagem e Betim. Os dados estão cifrados e só abrem com a senha.</p>
     <label for="senha">Senha</label>
-    <div class="row"><input type="password" id="senha" autocomplete="current-password" required><button class="btn" type="submit">Abrir</button></div>
+    <div class="row"><input type="password" id="senha" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required><button class="btn" type="submit">Abrir</button></div>
     <label class="check" style="margin-top:8px"><input type="checkbox" id="lembrar"> Lembrar neste navegador</label>
     <div id="prog"><i></i></div>
     <p id="status" class="small mute">Carregando os dados cifrados…</p>
@@ -276,7 +276,7 @@ const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clea
 /* ---------- carregar e abrir ---------- */
 let pacote=null;
 async function baixar(){
-  const r=await fetch('dados.json');
+  const r=await fetch('dados.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('não consegui baixar os dados ('+r.status+')');
   const tot=+r.headers.get('content-length')||0,rd=r.body.getReader(),partes=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;partes.push(value);n+=value.length;
@@ -286,7 +286,11 @@ async function baixar(){
   $('#prog i').style.width='100%';$('#status').textContent='Dados prontos. Digite a senha.';
 }
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-async function abrir(senha){
+async function abrir(digitada){
+  const cand=[...new Set([digitada,digitada.trim(),digitada.trim().toLowerCase()])];
+  for(let i=0;i<cand.length;i++){try{return await abrir1(cand[i])}catch(e){if(i===cand.length-1)throw e}}
+}
+async function abrir1(senha){
   const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
   const chave=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(pacote.sal),iterations:pacote.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const gz=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(pacote.iv)},chave,b64(pacote.dados));
