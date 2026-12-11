@@ -135,6 +135,12 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
 .gest .g3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.gest .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hist{list-style:none;padding:0;margin:0}.hist li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .aviso{background:light-dark(#fff4d6,#3a2f12);border-left:4px solid var(--warm);padding:10px 14px;margin-top:14px;font-size:15px}
+.entende{background:var(--panel);padding:14px 16px;border-left:4px solid var(--ink)}.entende ul{margin:0;padding-left:18px}.entende li{margin:3px 0}
+.entende summary{min-height:36px}.msg{background:var(--panel);padding:14px 16px}
+.dias{display:flex;align-items:flex-end;gap:3px;height:130px;border-bottom:1px solid var(--rule);margin-bottom:6px}.dias i{flex:1;background:var(--ink);min-height:1px}
+.chip-c{display:inline-flex;align-items:center}.chip-c .x{border:0;background:none;color:var(--mute);font-size:20px;min-height:40px;padding:0 6px 0 2px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+#r-numeros b,#h-numeros b{font-size:26px}
 @media(max-width:999px){.home{grid-template-columns:1fr}}
 @media(max-width:600px){.gest .g3,.gest .g2{grid-template-columns:1fr}.ag-row{grid-template-columns:1fr}.ag-row .bts{justify-content:flex-start}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -161,7 +167,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
     <div><h1 id="titulo">Leads de frota</h1><p class="mute" id="subtitulo">BH, Contagem e Betim · ARLA 32, lubrificantes e filtros</p></div>
     <div class="tempwrap"><div class="temp-bar" id="tbar"></div><div class="legend" id="tleg"></div></div>
   </div>
-  <nav><a href="#inicio" id="n-inicio">Início</a><a href="#lista" id="n-lista">Lista</a><a href="#panorama" id="n-panorama">Panorama</a><a href="#compras" id="n-compras">Compras públicas</a><a href="#como-funciona" id="n-como-funciona">Como funciona</a></nav>
+  <nav><a href="#inicio" id="n-inicio">Início</a><a href="#relatorios" id="n-relatorios">Relatórios</a><a href="#lista" id="n-lista">Lista</a><a href="#panorama" id="n-panorama">Panorama</a><a href="#compras" id="n-compras">Compras públicas</a><a href="#como-funciona" id="n-como-funciona">Como funciona</a></nav>
 </header>
 
 <div class="layout">
@@ -173,6 +179,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
       <div class="largo"><label for="f-q">Buscar nome, CNPJ, telefone ou rua</label><input type="search" id="f-q" placeholder="ex.: Rodonaves, 3133…"></div>
       <div class="largo"><label>Temperatura</label><div class="chips" id="temps" aria-label="Temperatura" style="margin:4px 0 0"></div></div>
       <div class="largo"><label for="f-etapa">Etapa na carteira</label><select id="f-etapa"><option value="">Qualquer</option><option value="fora">Fora da carteira</option><option value="ativas">Em trabalho (na carteira)</option><option value="fila">Na fila</option><option value="tentando">Tentando contato</option><option value="conversa">Em conversa</option><option value="qualificado">Qualificado</option><option value="proposta">Proposta enviada</option><option value="cliente">Cliente</option><option value="perdido">Perdido</option></select></div>
+      <div class="largo"><label for="f-wa">WhatsApp</label><select id="f-wa"><option value="">Qualquer</option><option value="prov">Tem WhatsApp provável (celular próprio)</option><option value="sim">WhatsApp confirmado pelo analista</option><option value="sem">Sem WhatsApp conhecido</option></select></div>
       <div><label for="f-seg">Segmento</label><select id="f-seg"></select></div>
       <div><label for="f-cidade">Cidade</label><select id="f-cidade"></select></div>
       <div class="largo"><label for="f-bairro">Bairro</label><select id="f-bairro"></select></div>
@@ -202,9 +209,10 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" id="b-backup">Baixar backup</button><button class="btn sec" type="button" id="b-restaura">Restaurar backup</button><input type="file" id="f-restaura" accept=".json,application/json" class="hide"><button class="btn sec" type="button" id="b-cart-csv">Exportar carteira</button></div>
     </div>
     <div id="h-aviso"></div>
+    <details class="card" id="h-perfil" style="margin-top:14px;padding:8px 18px"><summary>Assinatura das mensagens<span class="small mute" id="h-perfil-r" style="margin-left:10px;font-weight:400"></span></summary><div class="filtros" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding-bottom:10px"><div><label for="p-nome">Seu nome</label><input type="text" id="p-nome"></div><div><label for="p-emp">Sua empresa</label><input type="text" id="p-emp"></div><div><label for="p-fone">Seu telefone (vai na assinatura do e-mail)</label><input type="tel" id="p-fone"></div></div></details>
     <div class="numeros" id="h-numeros" style="margin-top:14px"></div>
     <div class="home">
-      <div class="card"><div class="card-t"><h3>Agenda</h3><div class="chips" id="h-tabs" style="margin:0"></div></div><div id="h-agenda"></div></div>
+      <div class="card"><div class="card-t"><h3>Agenda</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="chips" id="h-tabs" style="margin:0"></div><button class="btn" type="button" id="b-fila">Começar a fila</button></div></div><div id="h-agenda"></div></div>
       <div>
         <div class="card"><h3 style="margin-top:0">Funil da carteira</h3><div id="h-funil"></div></div>
         <div class="card" style="margin-top:18px"><h3 style="margin-top:0">Últimos contatos</h3><div id="h-ativ"></div></div>
@@ -212,10 +220,19 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
     </div>
     <div class="card" style="margin-top:18px">
       <div class="card-t"><div><h3>Próximos para puxar</h3><p class="small mute" style="margin:2px 0 0">Os mais bem pontuados fora da carteira, com telefone, sem risco alto e uma unidade por empresa.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="width:200px"><label for="hs-seg">Segmento</label><select id="hs-seg"><option value="">Todos</option><option>Transportadoras</option><option>Ônibus</option><option>Hidráulica e máquinas</option><option>Frota própria</option></select></div><div style="width:170px"><label for="hs-cid">Cidade</label><select id="hs-cid"><option value="">Todas</option><option>Belo Horizonte</option><option>Contagem</option><option>Betim</option></select></div><button class="btn" type="button" id="b-puxa10">Puxar os 10 primeiros</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="width:200px"><label for="hs-seg">Segmento</label><select id="hs-seg"><option value="">Todos</option><option>Transportadoras</option><option>Ônibus</option><option>Hidráulica e máquinas</option><option>Frota própria</option></select></div><div style="width:170px"><label for="hs-cid">Cidade</label><select id="hs-cid"><option value="">Todas</option><option>Belo Horizonte</option><option>Contagem</option><option>Betim</option></select></div><label class="check"><input type="checkbox" id="hs-wa" checked> Só com WhatsApp</label><button class="btn" type="button" id="b-puxa10">Puxar os 10 primeiros</button></div></div>
       <div class="scroll" id="h-sug"></div>
     </div>
     <div class="card" style="margin-top:18px"><div class="card-t"><h3>Quadro da carteira</h3><span class="small mute">Arraste um cartão para mudar a etapa. Clique para abrir a ficha.</span></div><div class="kanban" id="h-kanban"></div></div>
+  </div>
+</section>
+
+<section class="band hide" id="v-relatorios">
+  <div class="wrap" style="max-width:1440px">
+    <div class="card-t" style="align-items:end"><div><h2 style="margin:0">Relatórios da carteira</h2><p class="small mute" id="r-sub" style="margin:4px 0 0"></p></div>
+    <div style="display:flex;gap:8px;align-items:end;flex-wrap:wrap"><div style="width:190px"><label for="r-per">Período</label><select id="r-per"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="0">Desde o início</option></select></div><button class="btn sec" type="button" id="b-ativ-csv">Exportar atividades</button></div></div>
+    <div class="numeros" id="r-numeros" style="margin-top:14px"></div>
+    <div class="grade" style="margin-top:18px" id="r-grade"></div>
   </div>
 </section>
 
@@ -274,6 +291,20 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
     <h3>Como usar a carteira (aba Início)</h3>
     <p class="small">1. <b>Puxe</b> leads para a carteira: pelos "Próximos para puxar" da Início ou pelo botão na ficha. 2. A cada ligação, WhatsApp ou visita, <b>registre o contato</b> na ficha: o resultado move a etapa e sugere a data do próximo contato pela temperatura (quente volta em 1 dia útil, morno em 3, frio em 7). 3. Comece o dia pela <b>Agenda</b>: atrasados em vermelho, depois os de hoje. 4. Ao qualificar, preencha frota real, de quem compra e quem compra: isso vale mais que qualquer estimativa. 5. Perdido pede motivo, para sabermos o que trava a venda.</p>
     <p class="small mute">A carteira fica salva neste navegador. Baixe o backup toda semana (botão na Início); ele também serve para levar a carteira para outro computador. Na versão no Supabase a carteira será compartilhada e o engajamento entra na temperatura, perdendo força com o tempo.</p>
+    <h3>Funções inspiradas no HubSpot</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>No HubSpot</th><th>Aqui</th><th>Situação</th></tr></thead><tbody>
+      <tr><td>Registro da empresa com linha do tempo</td><td>Ficha com entendimento, histórico, qualificação e pessoas de contato</td><td>Pronto</td></tr>
+      <tr><td>Tarefas e fila de tarefas</td><td>Agenda da Início e o botão "Começar a fila", que abre um lead atrás do outro</td><td>Pronto</td></tr>
+      <tr><td>Sequências</td><td>Cadência por temperatura: cada contato sem resposta agenda o próximo passo; quando o cliente responde, sai da sequência</td><td>Pronto. O envio é manual: o WhatsApp não permite disparo automático</td></tr>
+      <tr><td>Modelos e snippets com campos personalizados</td><td>Mensagens prontas com o nome do decisor, um gancho tirado dos dados e a oferta certa para a empresa</td><td>Pronto</td></tr>
+      <tr><td>Playbooks</td><td>Roteiro de ligação com as perguntas que faltam; as respostas vão para a Qualificação</td><td>Pronto</td></tr>
+      <tr><td>Pipeline de negócios</td><td>Quadro com arrastar e soltar, potencial mensal e previsão ponderada pela etapa</td><td>Pronto</td></tr>
+      <tr><td>Lead scoring</td><td>Temperatura com pontuação explicada item a item</td><td>Pronto</td></tr>
+      <tr><td>Visualizações salvas</td><td>Vistas prontas e vistas salvas pelo analista</td><td>Pronto</td></tr>
+      <tr><td>Relatórios e painéis</td><td>Aba Relatórios: atividade, funil, pipeline, motivos de perda, resposta por modelo, acerto da temperatura</td><td>Pronto</td></tr>
+      <tr><td>Rastreio de abertura de e-mail, ligação gravada, agendador de reuniões</td><td>—</td><td>Exigem servidor e integrações</td></tr>
+      <tr><td>Vários usuários, dono do lead, permissões</td><td>—</td><td>Na versão no Supabase</td></tr>
+    </tbody></table></div>
     <h3>De onde vem cada dado</h3>
     <div class="scroll"><table class="stack"><thead><tr><th>Fonte</th><th>Edição</th><th>O que dá</th></tr></thead><tbody id="fontes"></tbody></table></div>
     <h3>Limites desta versão</h3>
@@ -281,6 +312,7 @@ textarea{font:inherit;font-size:16px;width:100%;min-height:76px;padding:8px 10px
       <li>Dono e sócios vêm da Receita, que não publica telefone de sócio. O grupo econômico junta empresas da base com o mesmo sócio (nome e documento parcial).</li>
       <li>O consumo estimado só existe onde há base: ônibus na ANTT (por veículo e ano) ou tanque na ANP (pelo tamanho do tanque). É ordem de grandeza.</li>
       <li>A frota de ônibus urbano de BH ainda não entrou (a PBH publica a posição dos ônibus, mas sem o nome da operadora junto).</li>
+      <li>Não existe base pública que diga quem tem WhatsApp. "WhatsApp provável" é o celular próprio (não repetido em outras empresas) do cadastro na Receita ou das pessoas anotadas na ficha; o analista confirma ou descarta na Qualificação.</li>
       <li>Telefone e e-mail são os do cadastro na Receita e podem ser do contador; a ficha avisa quando o número aparece em 3 ou mais empresas. Use os botões de busca no Google e no Maps da ficha para achar o número atual.</li>
       <li>A base de pontos de abastecimento da ANP é a extração de 13/05/2024, a mais recente publicada.</li>
       <li>O arquivo de veículos do RNTRC é agregado, sem CNPJ, então não dá o tamanho da frota de cada transportadora. Ônibus urbanos não estão na ANTT, que só cobre linhas interestaduais e fretamento.</li>
@@ -309,14 +341,15 @@ const cnpjF=c=>c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5
 const dataBR=d=>d?d.split('-').reverse().join('/'):'—';
 let L=[],META={},pagina=0;
 const POR_PAG=()=>innerWidth>=1000?100:50;
-const SINAIS=[['anp','Tanque de diesel (ANP)',l=>l.anp&&l.anp.tanque_diesel_m3>0],['rntrc','RNTRC ativo',l=>l.rntrc&&l.rntrc.situacao_rntrc==='ATIVO'],['bus','Ônibus na ANTT',l=>l.onibus>0],['cel','Tem celular',l=>l.contatos.some(c=>c.tipo==='celular'&&!c.repetido_em)],['mail','Tem e-mail',l=>l.contatos.some(c=>c.tipo==='e-mail'&&!c.contador)],['semfone','Contato a pesquisar',l=>!l.fone_util],['multi','2+ unidades',l=>l.unidades>1],['dono','Dono identificado',l=>l.socios.some(s=>s.decide)],['grupo','Grupo econômico',l=>l.grupo_eco.length>0]];
-const PADRAO={q:'',seg:'',cidade:'',bairro:'',porte:'',cnae:'',motivo:'',cap:'',idade:'',risco:'',gat:'',etapa:'',grupo:'',ord:'score',temps:[],sinais:[],rj:false,amp:false,uma:false};
+const SINAIS=[['anp','Tanque de diesel (ANP)',l=>l.anp&&l.anp.tanque_diesel_m3>0],['rntrc','RNTRC ativo',l=>l.rntrc&&l.rntrc.situacao_rntrc==='ATIVO'],['bus','Ônibus na ANTT',l=>l.onibus>0],['mail','Tem e-mail',l=>l.contatos.some(c=>c.tipo==='e-mail'&&!c.contador)],['semfone','Contato a pesquisar',l=>!l.fone_util],['multi','2+ unidades',l=>l.unidades>1],['dono','Dono identificado',l=>l.socios.some(s=>s.decide)],['grupo','Grupo econômico',l=>l.grupo_eco.length>0]];
+const PADRAO={q:'',seg:'',cidade:'',bairro:'',porte:'',cnae:'',motivo:'',cap:'',idade:'',risco:'',gat:'',etapa:'',wa:'',grupo:'',ord:'score',temps:[],sinais:[],rj:false,amp:false,uma:false};
 let F={...PADRAO};
 try{Object.assign(F,JSON.parse(localStorage.getItem('lf-filtros-v2')||'{}'))}catch(e){}
+F.sinais=(F.sinais||[]).filter(x=>x!=='cel');
 const salvaF=()=>{try{localStorage.setItem('lf-filtros-v2',JSON.stringify(F))}catch(e){}};
 const VISTAS=[
   ['Minha carteira',{etapa:'ativas',ord:'prox'}],
-  ['Quentes com celular',{temps:['Quente'],sinais:['cel']}],
+  ['Quentes com WhatsApp',{temps:['Quente'],wa:'prov'}],
   ['Tanque próprio de diesel',{sinais:['anp'],ord:'tanque'}],
   ['Garagens de ônibus',{seg:'Ônibus',temps:['Quente','Morno']}],
   ['Hidráulica e máquinas',{seg:'Hidráulica e máquinas',motivo:'principal'}],
@@ -333,8 +366,8 @@ const ETAPAS=[['fila','Na fila'],['tentando','Tentando contato'],['conversa','Em
 const ETR=Object.fromEntries(ETAPAS),ORD_E=ETAPAS.map(e=>e[0]);
 const ATIVAS=['fila','tentando','conversa','qualificado','proposta'];
 const CANAIS=['Ligação','WhatsApp','E-mail','Visita','Outro'];
-const RESULT=[['nao','Não atendeu / sem resposta','tentando',{Quente:1,Morno:3,Frio:7}],['recado','Falou com a recepção / pediu para retornar','tentando',2],['errado','Número errado ou não existe','tentando',1],['decisor','Falou com quem decide','conversa',3],['interesse','Interessado: pediu proposta ou amostra','qualificado',2],['proposta','Enviei proposta','proposta',3],['fechou','Fechou pedido','cliente',30],['semint','Sem interesse agora','perdido',90],['nota','Só anotação','',null]];
-const ACAO={nao:'Tentar de novo',recado:'Retornar a ligação',errado:'Achar o telefone certo (Google, Maps)',decisor:'Mandar apresentação e retomar',interesse:'Enviar proposta',proposta:'Cobrar retorno da proposta',fechou:'Acompanhar a recompra',semint:'Reavaliar'};
+const RESULT=[['nao','Não atendeu / sem resposta','tentando',{Quente:1,Morno:3,Frio:7}],['recado','Falou com a recepção / pediu para retornar','tentando',2],['errado','Número errado ou não existe','tentando',1],['decisor','Falou com quem decide','conversa',3],['interesse','Interessado: pediu proposta ou amostra','qualificado',2],['proposta','Enviei proposta','proposta',3],['fechou','Fechou pedido','cliente',30],['semint','Sem interesse agora','perdido',90],['msg','Mensagem enviada, aguardando resposta','tentando',{Quente:1,Morno:2,Frio:5}],['nota','Só anotação','',null]];
+const ACAO={nao:'Tentar de novo',recado:'Retornar a ligação',errado:'Achar o telefone certo (Google, Maps)',decisor:'Mandar apresentação e retomar',interesse:'Enviar proposta',proposta:'Cobrar retorno da proposta',fechou:'Acompanhar a recompra',semint:'Reavaliar',msg:'Ver se respondeu'};
 const MOTIVOS=['Preço','Já tem fornecedor ou contrato','Não usa o produto','Frota pequena demais','Não consegui contato','Empresa fechou ou mudou','Risco de crédito','Outro'];
 const isoLocal=d=>{d=new Date(d);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 const hojeISO=()=>isoLocal(new Date());
@@ -347,19 +380,144 @@ const salvaG=()=>{try{localStorage.setItem('lf-gestao-v1',JSON.stringify(G))}cat
 const g=l=>G[l.cnpj];
 const etapa=l=>G[l.cnpj]?.etapa||'';
 const etapaTag=e=>e?`<span class="etapa e-${e}">${esc(ETR[e])}</span>`:'';
-function poeG(l,mud){const a=G[l.cnpj]||{etapa:'fila',hist:[],qual:{},criado:new Date().toISOString()};Object.assign(a,mud);a.atual=new Date().toISOString();G[l.cnpj]=a;salvaG();return a}
-function puxa(l){if(!G[l.cnpj])poeG(l,{etapa:'fila',prox:hojeISO(),acao:'Primeiro contato'})}
-function registra(l,canal,resId,nota,prox,acao,motivo){
+function poeG(l,mud){const novo=!G[l.cnpj],a=G[l.cnpj]||{etapa:'fila',hist:[],qual:{},pessoas:[],etapas:[],criado:new Date().toISOString()},antes=novo?null:a.etapa;Object.assign(a,mud);if(!a.etapas)a.etapas=[];if(a.etapa!==antes)a.etapas.push({e:a.etapa,d:new Date().toISOString()});a.atual=new Date().toISOString();G[l.cnpj]=a;salvaG();return a}
+function puxa(l){if(G[l.cnpj])return;const C=CAD[l.temp]||CAD.Morno;poeG(l,{etapa:'fila',prox:hojeISO(),acao:passoTxt(C,0),seq:{t:l.temp,p:0,ativa:true}})}
+function registra(l,canal,resId,nota,prox,acao,motivo,modelo){
   const r=RESULT.find(x=>x[0]===resId),a=G[l.cnpj]||poeG(l,{});
-  a.hist.unshift({d:new Date().toISOString(),canal,res:r[1],nota});
-  let et=a.etapa;if(r[2]&&(['cliente','perdido'].includes(r[2])||ORD_E.indexOf(r[2])>ORD_E.indexOf(et)||['cliente','perdido'].includes(et)))et=r[2];
+  const h={d:new Date().toISOString(),canal,res:r[1],rid:resId,nota};if(modelo)h.mod=modelo;a.hist.unshift(h);
+  let et=a.etapa;if(r[2]&&!(resId==='msg'&&et==='cliente')&&(['cliente','perdido'].includes(r[2])||ORD_E.indexOf(r[2])>ORD_E.indexOf(et)||['cliente','perdido'].includes(et)))et=r[2];
   const mud={hist:a.hist,etapa:et,prox:prox||'',acao:acao||''};if(et==='perdido')mud.motivo=motivo||a.motivo||'';
+  if(a.seq&&a.seq.ativa){const C=CAD[a.seq.t]||CAD.Morno;if(SEQ_AVANCA.includes(resId))mud.seq={...a.seq,p:a.seq.p+1,ativa:a.seq.p+1<C.length};else if(resId!=='nota')mud.seq={...a.seq,ativa:false,saiu:resId}}
   poeG(l,mud);
 }
+const dig=v=>{let d=String(v||'').replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);return d};
+const PROB={fila:.05,tentando:.1,conversa:.2,qualificado:.4,proposta:.6,cliente:1,perdido:0};
+const POS=['decisor','interesse','proposta','fechou'];
+const SEQ_AVANCA=['nao','recado','msg','errado'];
+const CAD={Quente:[[0,'Ligação','primeira ligação',null],[0,'WhatsApp','mensagem de apresentação','primeiro'],[2,'Ligação','segunda ligação',null],[4,'WhatsApp','retomar','seguimento'],[7,'Visita','visita ou ligação',null],[14,'WhatsApp','última tentativa','seguimento']],
+  Morno:[[0,'WhatsApp','mensagem de apresentação','primeiro'],[3,'Ligação','ligação',null],[7,'WhatsApp','retomar','seguimento'],[14,'Ligação','ligação',null],[21,'WhatsApp','última tentativa','seguimento']],
+  Frio:[[0,'WhatsApp','mensagem de apresentação','primeiro'],[14,'WhatsApp','retomar','seguimento'],[45,'Ligação','ligação de reavaliação',null]]};
+const passoTxt=(C,p)=>`Passo ${p+1}/${C.length} · ${C[p][1]}: ${C[p][2]}`;
+const passoAtual=l=>{const a=g(l);return a?.seq?.ativa?(CAD[a.seq.t]||CAD.Morno)[a.seq.p]:null};
+function proxSugestao(l,resId){const a=g(l),r=RESULT.find(x=>x[0]===resId);
+  if(a?.seq?.ativa&&SEQ_AVANCA.includes(resId)){const C=CAD[a.seq.t]||CAD.Morno,p=a.seq.p+1;if(p<C.length){const dd=C[p][0]-C[p-1][0];return {prox:dd>0?maisDias(dd):hojeISO(),acao:passoTxt(C,p)}}return {prox:maisDias(7),acao:'Sequência terminou sem resposta: decidir se vale insistir'}}
+  const dias=r[3]==null?null:typeof r[3]==='object'?r[3][l.temp]:r[3];return {prox:dias==null?(a?.prox||''):maisDias(dias),acao:ACAO[resId]||a?.acao||''}}
+let PERFIL={};try{PERFIL=JSON.parse(localStorage.getItem('lf-perfil')||'{}')}catch(e){}
+let VC=[];try{VC=JSON.parse(localStorage.getItem('lf-vistas')||'[]')}catch(e){}
+const salvaVC=()=>{try{localStorage.setItem('lf-vistas',JSON.stringify(VC))}catch(e){}};
+function desenhaVistas(){$('#vistas').innerHTML=VISTAS.map((v,i)=>`<button class="chip" type="button" data-v="${i}">${esc(v[0])}</button>`).join('')+VC.map((v,k)=>`<span class="chip-c"><button class="chip" type="button" data-vc="${k}" style="border-color:var(--ink)">${esc(v[0])}</button><button class="x" type="button" data-vcx="${k}" aria-label="Apagar a vista ${esc(v[0])}">×</button></span>`).join('')+'<button class="chip" type="button" id="b-salva-vista" style="border-style:dashed">+ Salvar vista atual</button>'}
+const SAUD=()=>{const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
+const primeiroNome=n=>{const x=(n||'').trim().split(/\s+/)[0]||'';return x.charAt(0).toUpperCase()+x.slice(1).toLowerCase()};
+const decisor=l=>l.socios.find(s=>s.decide&&s.tipo==='pessoa')||l.socios.find(s=>s.tipo==='pessoa');
+const PROD={'Transportadoras':'ARLA 32, lubrificante para motor diesel e filtros','Ônibus':'ARLA 32, lubrificante diesel, filtros e líquido de arrefecimento','Hidráulica e máquinas':'óleo hidráulico, filtros e lubrificante diesel','Frota própria':'ARLA 32, lubrificante diesel e filtros'};
+const PUBLICO={'Transportadoras':'transportadoras','Ônibus':'empresas de ônibus','Hidráulica e máquinas':'oficinas de hidráulica e de manutenção de máquinas','Frota própria':'empresas com frota própria'};
+function gancho(l){
+  const gt=l.pontos.filter(p=>p[0]==='Gatilho').map(p=>p[1]).join(' ');
+  if(/filial/i.test(gt))return `Vi que vocês abriram uma unidade nova em ${l.cidade}, parabéns!`;
+  if(/RNTRC/i.test(gt))return 'Vi que vocês começaram a operar com transporte de cargas há pouco tempo.';
+  if(/ônibus/i.test(gt))return 'Vi que a frota de vocês cresceu recentemente.';
+  if(l.anp&&l.anp.tanque_diesel_m3>0)return 'Vi que vocês têm abastecimento próprio de diesel. Para quem abastece em casa, ARLA em IBC ou a granel costuma sair bem mais em conta.';
+  if(l.onibus>=10)return `Vi que vocês rodam com uma frota grande de ônibus${l.onibus_p7?', boa parte já com ARLA':''}.`;
+  if(l.seg==='Hidráulica e máquinas')return 'Atendemos oficinas de hidráulica aqui da região com entrega rápida.';
+  if(l.seg==='Frota própria')return 'Empresas do ramo de vocês costumam ter caminhões e máquinas próprios, e é aí que a gente ajuda.';
+  return `Atendemos frotas aqui em ${l.cidade} e região com entrega rápida.`}
+function vars(l){const d=decisor(l),nm=d?primeiroNome(d.nome):'';return {nm,ola:nm?`${SAUD()}, ${nm}!`:`${SAUD()}!`,eu:PERFIL.nome||'[seu nome]',emp:PERFIL.empresa||'[sua empresa]',prod:PROD[l.seg]||PROD.Transportadoras,publico:PUBLICO[l.seg]||'frotas',empresa:l.nome,cidade:l.cidade,gancho:gancho(l)}}
+const MODELOS=[
+  ['primeiro','Primeiro contato',v=>`${v.ola} Aqui é ${v.eu}, da ${v.emp}. Atendemos ${v.publico} em BH e região com ${v.prod}. ${v.gancho}\n\nHoje vocês compram esses itens direto de distribuidor ou no posto? Se fizer sentido, te mando uma tabela de preços.`],
+  ['seguimento','Retomar (sem resposta)',v=>`Oi${v.nm?', '+v.nm:''}, tudo bem? É ${v.eu}, da ${v.emp}. Te procurei esses dias sobre ${v.prod} para a ${v.empresa}. Posso te mandar os preços? Entregamos em ${v.cidade}.`],
+  ['conversa','Depois da conversa',v=>`${v.nm||'Olá'}, obrigado pela conversa! Como combinamos, vou montar a proposta de ${v.prod}. Para acertar o volume: quantos veículos vocês têm hoje e quanto de ARLA usam por mês, mais ou menos?`],
+  ['proposta','Enviar proposta',v=>`${v.nm||'Olá'}, segue a proposta da ${v.emp} para a ${v.empresa}. Consigo ajustar volume, embalagem (balde, IBC ou granel) e prazo de pagamento. Qualquer dúvida, me chama aqui.`],
+  ['cobrar','Cobrar retorno da proposta',v=>`Oi${v.nm?', '+v.nm:''}! Conseguiu olhar a proposta que te mandei? Se precisar, ajusto as condições para fecharmos ainda esta semana.`],
+  ['recompra','Recompra (cliente)',v=>`Oi${v.nm?', '+v.nm:''}, tudo certo com o último pedido? Quer programar a próxima entrega de ARLA, lubrificante ou filtros?`],
+  ['reativar','Reativar (perdido)',v=>`${v.ola} Aqui é ${v.eu}, da ${v.emp}. Faz um tempo que conversamos sobre ${v.prod}. Estamos com condições novas este mês. Posso te mandar?`]];
+const MOD_ETAPA={'':'primeiro',fila:'primeiro',tentando:'seguimento',conversa:'conversa',qualificado:'proposta',proposta:'cobrar',cliente:'recompra',perdido:'reativar'};
+const rotMod=id=>(MODELOS.find(m=>m[0]===id)||[0,id])[1];
+function modeloPadrao(l){const st=passoAtual(l);if(st&&st[3])return st[3];return MOD_ETAPA[etapa(l)]||'primeiro'}
+function mensagem(l,id){const m=MODELOS.find(x=>x[0]===(id||modeloPadrao(l)))||MODELOS[0];return m[2](vars(l))}
+const assinatura=()=>'\n\n'+[PERFIL.nome,PERFIL.empresa,PERFIL.fone].filter(Boolean).join('\n');
+function registraMsg(l,mod,canal){if(!g(l))puxa(l);const s=proxSugestao(l,'msg');registra(l,canal||'WhatsApp','msg',(canal==='E-mail'?'E-mail: ':'Mensagem: ')+rotMod(mod),s.prox,s.acao,'',mod)}
+function entende(l){
+  const R=[],a=g(l),q=a?.qual||{},d=decisor(l),seg={'Transportadoras':'Transportadora','Ônibus':'Empresa de ônibus','Hidráulica e máquinas':'Oficina de hidráulica e manutenção de máquinas','Frota própria':'Empresa com frota própria'}[l.seg]||'Empresa';
+  const porte={DEMAIS:'porte médio ou grande',EPP:'pequeno porte',ME:'microempresa'}[l.porte];
+  R.push(`${seg}${porte?' ('+porte+')':''} em ${l.bairro?l.bairro+', ':''}${l.cidade}${l.idade!=null?`, com ${Math.floor(l.idade)} anos de CNPJ`:''}${l.capital?` e capital de ${brl(l.capital)}`:''}.${l.mf==='FILIAL'?(l.matriz_fora?' É filial: a matriz fica fora da região e pode concentrar as compras.':' É filial.'):''}${l.unidades>1?` Tem ${l.unidades} unidades na região.`:''}`);
+  const fr=[];
+  if(l.onibus)fr.push(`${nf.format(l.onibus)} ônibus na ANTT${l.idade_frota!=null?` (idade média de ${String(l.idade_frota).replace('.',',')} anos)`:''}, ${nf.format(l.onibus_p7||0)} de 2012 em diante, que usam ARLA`);
+  if(l.anp&&l.anp.tanque_diesel_m3>0)fr.push(`tanque próprio de diesel de ${nf.format(l.anp.tanque_diesel_m3)} m³ registrado na ANP: abastece em casa`);
+  if(l.rntrc&&l.rntrc.situacao_rntrc==='ATIVO')fr.push(`registro de transportadora ativo na ANTT (${({ETC:'empresa',CTC:'cooperativa',TAC:'autônomo'})[l.rntrc.categoria_transportador]||l.rntrc.categoria_transportador}) desde ${l.rntrc.data_primeiro_cadastro}`);
+  if(fr.length)R.push('Frota: '+fr.join('; ')+'.');
+  else if(l.seg==='Hidráulica e máquinas')R.push('O próprio serviço de hidráulica consome óleo hidráulico e filtros, além do lubrificante das máquinas atendidas.');
+  else if(l.seg==='Frota própria')R.push(`A atividade (${l.cnae_desc.toLowerCase()}) costuma usar caminhões e máquinas pesadas próprios.`);
+  else R.push('Não há registro público do tamanho da frota: confirme na conversa.');
+  if(l.consumo)R.push(`Consumo estimado: cerca de ${nf.format(l.consumo.arla)} litros de ARLA e ${nf.format(l.consumo.lub)} litros de lubrificante por mês.`);
+  if(d)R.push(`Quem decide: ${d.nome} (${(d.qualificacao||'').toLowerCase()}${d.faixa?', '+d.faixa:''})${d.outras_empresas>2?`, sócio de mais ${nf.format(d.outras_empresas)} empresas`:''}.`);
+  if(l.grupo_eco.length)R.push(`Faz parte de um grupo de ${l.grupo_eco.length+1} empresas da base com sócio em comum: dá para negociar volume para todas.`);
+  const gt=l.pontos.filter(p=>p[0]==='Gatilho').map(p=>p[1].charAt(0).toLowerCase()+p[1].slice(1));if(gt.length)R.push('Momento: '+gt.join('; ')+'.');
+  const dv=l.divida?.em_cobranca||0;
+  if(l.rj)R.push('Em recuperação judicial: vender só à vista.');
+  else if(l.risco==='alto'||l.risco==='médio')R.push(`Atenção ao crédito: ${brl(dv)} de dívida ativa com a União em cobrança. Venda à vista ou com garantia.`);
+  else if(l.risco==='baixo')R.push(dv?`Crédito: dívida pequena com a União (${brl(dv)}), sem impedimento.`:'Crédito: tem dívida com a União, mas negociada.');
+  else R.push('Crédito: sem dívida ativa com a União.');
+  if(!l.fone_util)R.push('Sem telefone confiável na Receita: procure no Google ou no Maps antes de ligar.');
+  if(l.fornecedor_publico&&l.fornecedor_publico.length)R.push('Vende para órgãos públicos: pode ser concorrente ou parceiro.');
+  const sab=[q.veic&&`${q.veic} veículos`,q.p7&&`${q.p7} de 2012 em diante`,q.consumo&&`${q.consumo} L de ARLA por mês`,q.embalagem&&`compra em ${q.embalagem.toLowerCase()}`,q.fornecedor&&`fornecedor atual: ${q.fornecedor}`,q.prazo&&`prazo de ${q.prazo}`,q.valor&&`potencial de ${brl(+q.valor)} por mês`].filter(Boolean);
+  if(sab.length)R.push('Já apurado: '+sab.join(', ')+'.');
+  let arg;const t=l.anp?.tanque_diesel_m3||0;
+  if(t>=15)arg='ARLA 32 a granel ou em IBC de 1.000 L para o tanque próprio, lubrificante diesel em tambor e filtros.';
+  else if(l.onibus)arg=`ARLA 32 para os ${nf.format(l.onibus_p7||0)} ônibus de 2012 em diante, lubrificante diesel e filtros para a frota toda${(l.idade_frota||0)>=10?' (frota antiga: lubrificante e filtros pesam mais que ARLA)':''}.`;
+  else if(l.seg==='Hidráulica e máquinas')arg='Óleo hidráulico (ISO 46 e 68) em balde ou tambor, filtros hidráulicos e lubrificante diesel para as máquinas atendidas.';
+  else arg=(OFERTA[l.seg]||'')+'. A embalagem (balde, IBC ou granel) depende do tamanho da frota.';
+  const P=[];
+  if(!q.veic)P.push('Quantos veículos e máquinas a diesel vocês têm?');
+  if(l.seg!=='Hidráulica e máquinas'&&!q.p7)P.push('Quantos são de 2012 em diante (motor Euro 5, que usa ARLA)?');
+  if(!q.consumo||!q.embalagem)P.push('Quanto de ARLA usam por mês, e compram em balde, IBC ou a granel?');
+  if(l.seg==='Hidráulica e máquinas')P.push('Quais óleos hidráulicos mais usam (ISO 46, 68) e em que quantidade?');
+  if(!q.fornecedor)P.push('De quem compram hoje? O que poderia ser melhor: preço, prazo ou entrega?');
+  if(!q.prazo)P.push('Qual prazo de pagamento costumam ter?');
+  if(!(a?.pessoas||[]).length)P.push('Quem cuida dessas compras? Qual o contato direto, de preferência WhatsApp?');
+  P.push('A manutenção da frota é feita em oficina própria ou terceirizada?');
+  return {R,arg,P}}
+function entendeHtml(l){const e=entende(l),v=vars(l);
+  return `<h3 style="margin-top:16px">Entendimento</h3><div class="entende"><ul>${e.R.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <p style="margin:10px 0 0"><b>O que oferecer:</b> ${esc(e.arg)}<br><b>Quem procurar:</b> ${esc(QUEM[l.seg]||'')}.</p>
+  <details style="margin-top:6px"><summary>Roteiro de ligação</summary><ol class="small" style="margin:0;padding-left:20px">
+  <li><b>Abertura:</b> "${esc(SAUD())}, aqui é ${esc(v.eu)}, da ${esc(v.emp)}. Falo com quem cuida da manutenção ou das compras da frota?"</li>
+  <li><b>Gancho:</b> "${esc(v.gancho)}"</li>
+  <li><b>Perguntas</b> (anote as respostas na Qualificação, abaixo):<ul>${e.P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>
+  <li><b>Oferta:</b> ${esc(e.arg)}</li>
+  <li><b>Próximo passo:</b> "Posso te mandar uma tabela no WhatsApp? É este número mesmo?"</li></ol></details></div>`}
+function msgHtml(l){const cs=celulares(l),em=(g(l)?.pessoas||[]).find(p=>p.email)?.email||l.contatos.find(c=>c.tipo==='e-mail'&&!c.contador)?.valor||l.contatos.find(c=>c.tipo==='e-mail')?.valor||'',mod=modeloPadrao(l),semWa=waStatus(l)==='nao';
+  return `<h3>Mensagens prontas</h3><div class="msg">
+  <div class="filtros" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><label for="m-mod">Modelo</label><select id="m-mod">${MODELOS.map(m=>`<option value="${m[0]}"${m[0]===mod?' selected':''}>${esc(m[1])}</option>`).join('')}</select></div>
+  <div><label for="m-num">WhatsApp para</label><select id="m-num">${cs.length?cs.map(c=>`<option value="${c.digitos}">${esc(c.valor)} · ${esc(c.rot)}</option>`).join(''):'<option value="">Nenhum celular conhecido</option>'}</select></div></div>
+  <textarea id="m-txt" rows="7" style="margin-top:10px"></textarea>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" type="button" id="m-wa"${cs.length&&!semWa?'':' disabled'}>Abrir no WhatsApp</button><button class="btn sec" type="button" id="m-copia">Copiar texto</button>${em?`<a class="btn sec" id="m-mail" data-em="${esc(em)}" href="mailto:${esc(em)}">Mandar por e-mail</a>`:''}</div>
+  <label class="check"><input type="checkbox" id="m-reg" checked> Ao enviar, registrar no histórico e agendar o próximo passo</label>
+  ${PERFIL.nome?'':'<p class="small atrasado" style="margin:4px 0 0">Preencha seu nome e empresa na Início, em "Assinatura das mensagens".</p>'}
+  ${semWa?'<p class="small mute" style="margin:4px 0 0">Marcado como sem WhatsApp na Qualificação.</p>':''}
+  </div>`}
+function ligaMsg(l,i){const t=$('#m-txt'),mod=$('#m-mod'),em=$('#m-mail');if(!t)return;
+  const assunto=()=>`${PERFIL.empresa||'Fornecimento'}: ${PROD[l.seg]||''} para a ${l.nome}`;
+  const atual=()=>{if(em)em.href=`mailto:${em.dataset.em}?subject=${encodeURIComponent(assunto())}&body=${encodeURIComponent(t.value+assinatura())}`};
+  const poe=()=>{t.value=mensagem(l,mod.value);atual()};poe();mod.onchange=poe;t.oninput=atual;
+  $('#m-copia').onclick=()=>copia(t.value,'Texto copiado');
+  $('#m-wa').onclick=()=>{const n=$('#m-num').value;if(!n)return;window.open(waLink(n,t.value),'_blank','noopener');if($('#m-reg').checked){registraMsg(l,mod.value);toast('Registrado: próximo passo agendado');depois(i)}};
+  if(em)em.onclick=()=>{if($('#m-reg').checked){registraMsg(l,mod.value,'E-mail');setTimeout(()=>depois(i),300)}};
+}
+let FILA=null,AG_LISTA=[];
+function filaBar(i){if(!FILA||!FILA.includes(i))return '';const p=FILA.indexOf(i),b='style="color:inherit;border-color:currentColor;min-height:36px;padding:4px 12px"';
+  return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:14px"><b>Fila: ${p+1} de ${FILA.length}</b><button class="btn sec" type="button" data-fila="${p-1}" ${b}${p?'':' disabled'}>Anterior</button><button class="btn sec" type="button" data-fila="${p+1}" ${b}${p<FILA.length-1?'':' disabled'}>Próximo</button><button class="btn sec" type="button" data-fila="sair" ${b}>Sair da fila</button></div>`}
+function depois(i){if(FILA&&FILA.includes(i)){const p=FILA.indexOf(i)+1;if(p<FILA.length){abreFicha(FILA[p]);toast('Salvo. Próximo da fila')}else{FILA=null;$('#ficha').close();toast('Fila concluída!')}}else abreFicha(i,true)}
 function baixa(nome,txt,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-function melhorFone(l){const q=g(l)?.qual?.fone;if(q){const dg=q.replace(/\D/g,'');return {valor:q,digitos:dg,tipo:dg.length===11?'celular':'fixo',comprador:true}}
-  return l.contatos.find(c=>c.tipo==='celular'&&!c.repetido_em)||l.contatos.find(c=>(c.tipo==='fixo'||c.tipo==='celular')&&!c.repetido_em)||l.contatos.find(c=>c.digitos)}
-function botoesFone(l){const c=melhorFone(l);if(!c)return '';return (c.tipo==='celular'?`<a class="btn sec" href="https://wa.me/55${c.digitos}" target="_blank" rel="noopener">WhatsApp</a>`:'')+`<a class="btn sec" href="tel:+55${c.digitos}" title="${esc(c.valor)}">Ligar</a>`}
+function celulares(l){const out=[],a=g(l),add=(v,rot)=>{const d=dig(v);if(d.length===11&&d[2]==='9'&&!out.some(o=>o.digitos===d))out.push({valor:v,digitos:d,rot})};
+  for(const p of a?.pessoas||[])if(p.fone)add(p.fone,(p.nome||'pessoa')+(p.cargo?' · '+p.cargo:''));if(a?.qual?.fone)add(a.qual.fone,'quem compra');
+  for(const c of l.contatos)if(c.tipo==='celular')add(c.valor,c.repetido_em?'Receita · provável contador':'Receita');return out}
+const waStatus=l=>g(l)?.qual?.wa||'';
+const waProvavel=l=>waStatus(l)==='sim'||(waStatus(l)!=='nao'&&celulares(l).some(c=>!/contador/.test(c.rot)));
+const waLink=(d,t)=>`https://wa.me/55${d}${t?'?text='+encodeURIComponent(t):''}`;
+function melhorFone(l){const c=celulares(l).find(c=>!/contador/.test(c.rot));if(c)return {...c,tipo:'celular'};
+  const p=(g(l)?.pessoas||[]).find(p=>dig(p.fone).length>=10);if(p)return {valor:p.fone,digitos:dig(p.fone),tipo:'fixo'};
+  return l.contatos.find(c=>(c.tipo==='fixo'||c.tipo==='celular')&&!c.repetido_em)||l.contatos.find(c=>c.digitos)}
+function botoesFone(l){const c=melhorFone(l);if(!c)return '';return (c.tipo==='celular'&&waStatus(l)!=='nao'?`<a class="btn sec" href="${waLink(c.digitos,mensagem(l))}" target="_blank" rel="noopener" data-wa-i="${IDX.get(l)}" title="Abre o WhatsApp com a mensagem pronta e registra no histórico">WhatsApp</a>`:'')+`<a class="btn sec" href="tel:+55${c.digitos}" title="${esc(c.valor)}">Ligar</a>`}
 
 
 /* ---------- carregar e abrir ---------- */
@@ -415,18 +573,22 @@ function montaControles(){
   opts('#f-porte',['DEMAIS','EPP','ME','NÃO INFORMADO'],v=>({DEMAIS:'Demais (médio/grande)',EPP:'EPP',ME:'ME','NÃO INFORMADO':'Não informado'}[v]),'Todos');
   const cn=[...conta(L,l=>l.cnae+'|'+l.cnae_desc)].sort();
   opts('#f-cnae',cn.map(([k])=>k.split('|')[0]),v=>{const k=cn.find(([x])=>x.startsWith(v+'|'))[0].split('|');return k[0].replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3')+' '+k[1]},'Todas');
-  $('#vistas').innerHTML=VISTAS.map((v,i)=>`<button class="chip" type="button" data-v="${i}">${esc(v[0])}</button>`).join('');
+  desenhaVistas();
   $('#temps').innerHTML=TEMPS.map(t=>`<button class="chip" type="button" data-t="${t}">${t}</button>`).join('');
   $('#sinais').innerHTML=SINAIS.map(([k,r])=>`<button class="chip" type="button" data-s="${k}">${esc(r)}</button>`).join('');
   $('#fontes').innerHTML=[['Receita Federal: dados abertos do CNPJ',META.referencias.receita,'Empresas, CNAE, porte, capital, endereço, bairro, telefones e e-mail'],['ANTT: RNTRC',META.referencias.rntrc,'Transportadora registrada, situação, categoria (ETC empresa, TAC autônomo, CTC cooperativa) e desde quando'],['ANTT: veículos e empresas habilitadas',META.referencias.onibus,'Ônibus por empresa, idade da frota, linha regular e fretamento interestadual'],['ANP: pontos de abastecimento',META.referencias.anp,'Tanque próprio de combustível, capacidade em m³ e onde fica'],['Receita: quadro de sócios',META.referencias.socios,'Dono, sócios, qualificação, desde quando, faixa de idade e grupo econômico'],['PGFN: dívida ativa da União',META.referencias.pgfn,'Dívida em cobrança, negociada e ajuizada (tributos, previdência, FGTS)'],['PNCP: compras públicas',META.referencias.pncp,'Órgãos da RMBH que compram ARLA, lubrificante e filtros, preço homologado e vencedor']].map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
   if(innerWidth<1000)$('#mais').open=false;
   aplicaControles();
   const liga=(id,k,ev='change')=>$(id).addEventListener(ev,()=>{F[k]=$(id).type==='checkbox'?$(id).checked:$(id).value;if(k==='cidade')F.bairro='';pagina=0;atualiza()});
-  [['#f-etapa','etapa'],['#f-risco','risco'],['#f-gat','gat'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord'],['#f-rj','rj'],['#f-amp','amp'],['#f-uma','uma']].forEach(([i,k])=>liga(i,k));
+  [['#f-wa','wa'],['#f-etapa','etapa'],['#f-risco','risco'],['#f-gat','gat'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord'],['#f-rj','rj'],['#f-amp','amp'],['#f-uma','uma']].forEach(([i,k])=>liga(i,k));
   let tq;$('#f-q').addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(()=>{F.q=$('#f-q').value;pagina=0;atualiza()},180)});
   $('#temps').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(!t)return;F.temps=F.temps.includes(t)?F.temps.filter(x=>x!==t):[...F.temps,t];pagina=0;atualiza()});
   $('#sinais').addEventListener('click',e=>{const s=e.target.closest('[data-s]')?.dataset.s;if(!s)return;F.sinais=F.sinais.includes(s)?F.sinais.filter(x=>x!==s):[...F.sinais,s];pagina=0;atualiza()});
-  $('#vistas').addEventListener('click',e=>{const i=e.target.closest('[data-v]')?.dataset.v;if(i==null)return;F={...PADRAO,...VISTAS[i][1]};pagina=0;if(location.hash!=='#lista'&&!F.grupo)location.hash='lista';atualiza()});
+  $('#vistas').addEventListener('click',e=>{
+    const vc=e.target.closest('[data-vc]'),vx=e.target.closest('[data-vcx]');
+    if(e.target.closest('#b-salva-vista')){const n=prompt('Nome da vista (ex.: Quentes de Contagem com WhatsApp)');if(!n)return;VC.push([n.trim(),{...F}]);salvaVC();desenhaVistas();aplicaControles();toast('Vista salva');return}
+    if(vx){if(!confirm('Apagar a vista "'+VC[+vx.dataset.vcx][0]+'"?'))return;VC.splice(+vx.dataset.vcx,1);salvaVC();desenhaVistas();aplicaControles();return}
+    if(vc){F={...PADRAO,...VC[+vc.dataset.vc][1]};pagina=0;if(location.hash!=='#lista'&&!F.grupo)location.hash='lista';atualiza();return}const i=e.target.closest('[data-v]')?.dataset.v;if(i==null)return;F={...PADRAO,...VISTAS[i][1]};pagina=0;if(location.hash!=='#lista'&&!F.grupo)location.hash='lista';atualiza()});
   $('#b-limpar').addEventListener('click',()=>{F={...PADRAO};pagina=0;atualiza()});
   $('#b-copiar').addEventListener('click',copiaCSV);
   $('#tabela').addEventListener('click',e=>{const o=e.target.closest('th[data-o]');if(o){F.ord=o.dataset.o;pagina=0;atualiza();return}const g=e.target.closest('[data-g]');if(g){filtraGrupo(g.dataset.g);return}const r=e.target.closest('[data-i]');if(r)abreFicha(+r.dataset.i)});
@@ -435,12 +597,12 @@ function montaControles(){
   $('#pager').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;pagina=+p.dataset.p;atualiza();$('#v-lista').scrollIntoView()});
   addEventListener('hashchange',rota);
   ligaHome();
-  $('#ficha').addEventListener('close',()=>{if(!$('#v-inicio').classList.contains('hide'))desenhaHome();else atualiza()});
+  $('#ficha').addEventListener('close',()=>{FILA=null;if(!$('#v-inicio').classList.contains('hide'))desenhaHome();else atualiza()});
 }
 function aplicaControles(){
   const cid=F.cidade;const bs=[...conta(L.filter(l=>!cid||l.cidade===cid),l=>l.bairro)].filter(([b])=>b).sort((a,b)=>a[0].localeCompare(b[0],'pt'));
   opts('#f-bairro',bs.map(b=>b[0]),v=>v+' ('+nf.format(bs.find(b=>b[0]===v)[1])+')',cid?'Todos os bairros':'Todos (escolha a cidade para listar só os dela)');
-  for(const [i,k] of [['#f-etapa','etapa'],['#f-risco','risco'],['#f-gat','gat'],['#f-q','q'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord']])$(i).value=F[k];
+  for(const [i,k] of [['#f-wa','wa'],['#f-etapa','etapa'],['#f-risco','risco'],['#f-gat','gat'],['#f-q','q'],['#f-seg','seg'],['#f-cidade','cidade'],['#f-bairro','bairro'],['#f-porte','porte'],['#f-cnae','cnae'],['#f-motivo','motivo'],['#f-cap','cap'],['#f-idade','idade'],['#f-grupo','grupo'],['#f-ord','ord']])$(i).value=F[k];
   for(const [i,k] of [['#f-rj','rj'],['#f-amp','amp'],['#f-uma','uma']])$(i).checked=F[k];
   document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',F.temps.includes(b.dataset.t)));
   document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',F.sinais.includes(b.dataset.s)));
@@ -450,7 +612,7 @@ function aplicaControles(){
 /* ---------- filtrar ---------- */
 function filtra(){
   const q=F.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const qd=q.replace(/\D/g,'');
-  let r=L.filter(l=>(F.rj||!l.rj)&&(F.amp||l.grupo!=='ampliação')&&(!F.risco||(F.risco==='ok'?l.risco==='sem registro':F.risco==='baixo'?(l.risco==='sem registro'||l.risco==='baixo'):l.risco===F.risco))&&(!F.gat||l.gatilho>0)&&(!F.etapa||(F.etapa==='fora'?!G[l.cnpj]:F.etapa==='ativas'?ATIVAS.includes(etapa(l)):etapa(l)===F.etapa))&&(!F.seg||l.seg===F.seg)&&(!F.cidade||l.cidade===F.cidade)&&(!F.bairro||l.bairro===F.bairro)&&(!F.porte||l.porte===F.porte)&&(!F.cnae||l.cnae===F.cnae)&&(!F.motivo||l.motivo===F.motivo)&&(!F.cap||l.capital>=+F.cap)&&(!F.idade||(+F.idade<0?(l.idade!=null&&l.idade<-F.idade):(l.idade!=null&&l.idade>=+F.idade)))&&(!F.temps.length||F.temps.includes(l.temp))&&F.sinais.every(s=>l._f[s])&&(!q||l._s.includes(q)||(qd.length>=4&&l._s.includes(qd))));
+  let r=L.filter(l=>(F.rj||!l.rj)&&(F.amp||l.grupo!=='ampliação')&&(!F.risco||(F.risco==='ok'?l.risco==='sem registro':F.risco==='baixo'?(l.risco==='sem registro'||l.risco==='baixo'):l.risco===F.risco))&&(!F.gat||l.gatilho>0)&&(!F.etapa||(F.etapa==='fora'?!G[l.cnpj]:F.etapa==='ativas'?ATIVAS.includes(etapa(l)):etapa(l)===F.etapa))&&(!F.wa||(F.wa==='prov'?waProvavel(l):F.wa==='sim'?waStatus(l)==='sim':!waProvavel(l)))&&(!F.seg||l.seg===F.seg)&&(!F.cidade||l.cidade===F.cidade)&&(!F.bairro||l.bairro===F.bairro)&&(!F.porte||l.porte===F.porte)&&(!F.cnae||l.cnae===F.cnae)&&(!F.motivo||l.motivo===F.motivo)&&(!F.cap||l.capital>=+F.cap)&&(!F.idade||(+F.idade<0?(l.idade!=null&&l.idade<-F.idade):(l.idade!=null&&l.idade>=+F.idade)))&&(!F.temps.length||F.temps.includes(l.temp))&&F.sinais.every(s=>l._f[s])&&(!q||l._s.includes(q)||(qd.length>=4&&l._s.includes(qd))));
   if(F.uma){const m=new Map();for(const l of r){const a=m.get(l.raiz);if(!a||l.score>a.score)m.set(l.raiz,l)}r=r.filter(l=>m.get(l.raiz)===l)}
   const O={prox:(a,b)=>(g(a)?.prox||'9999').localeCompare(g(b)?.prox||'9999'),score:(a,b)=>b.score-a.score,potencial:(a,b)=>b.potencial-a.potencial,tanque:(a,b)=>((b.anp?.tanque_diesel_m3)||0)-((a.anp?.tanque_diesel_m3)||0),onibus:(a,b)=>b.onibus-a.onibus,arla:(a,b)=>((b.consumo?.arla)||0)-((a.consumo?.arla)||0),capital:(a,b)=>b.capital-a.capital,idade:(a,b)=>(b.idade??-1)-(a.idade??-1),nome:(a,b)=>a.nome.localeCompare(b.nome,'pt')};
   return r.sort((a,b)=>O[F.ord](a,b)||b.score-a.score);
@@ -464,7 +626,7 @@ const mini=(q,m,f)=>{const t=q+m+f||1;return `<div class="minibar" aria-hidden="
 let R=[];
 function atualiza(){salvaF();aplicaControles();R=filtra();cabecalho();desenhaLista();if(!$('#v-panorama').classList.contains('hide'))desenhaPanorama()}
 function cabecalho(){
-  const home=!$('#v-inicio').classList.contains('hide'),fil=filtrado()&&!home,base=home?L.filter(l=>!l.rj&&l.grupo!=='ampliação'):R,c=conta(base,l=>l.temp),q=c.get('Quente')||0,m=c.get('Morno')||0,f=c.get('Frio')||0,t=q+m+f||1;
+  const home=!$('#v-inicio').classList.contains('hide')||!$('#v-relatorios').classList.contains('hide'),fil=filtrado()&&!home,base=home?L.filter(l=>!l.rj&&l.grupo!=='ampliação'):R,c=conta(base,l=>l.temp),q=c.get('Quente')||0,m=c.get('Morno')||0,f=c.get('Frio')||0,t=q+m+f||1;
   $('#titulo').textContent=`${nf.format(q)} leads quentes${fil?' neste filtro':' em BH, Contagem e Betim'}`;
   $('#subtitulo').textContent=`${nf.format(base.length)} estabelecimentos${fil?' no filtro':''} · ARLA 32, lubrificantes e filtros · dados de ${dataBR(META.gerado_em)}`;
   $('#tbar').innerHTML=[['Quente',q,'q'],['Morno',m,'m'],['Frio',f,'f']].map(([n,v,k])=>v?`<span class="${k}" style="width:${v/t*100}%">${v/t>.08?nf.format(v):''}</span>`:'').join('');
@@ -487,7 +649,7 @@ function sinaisHtml(l){const s=[];
   return h;}
 const dono=l=>{const s=l.socios.find(s=>s.decide&&s.tipo==='pessoa')||l.socios.find(s=>s.tipo==='pessoa');return s?s.nome:''};
 function foneHtml(l){const c=l.contatos.find(c=>c.tipo==='celular'&&!c.repetido_em)||l.contatos.find(c=>(c.tipo==='fixo'||c.tipo==='celular')&&!c.repetido_em);
-  return c?`${esc(c.valor)}<br><span class="small mute">${c.tipo==='celular'?'celular':'fixo'}</span>`:'<span class="small" style="color:var(--brick)">pesquisar</span>';}
+  return c?`${esc(c.valor)}<br><span class="small mute">${c.tipo==='celular'?'celular · WhatsApp':'fixo'}</span>`:'<span class="small" style="color:var(--brick)">pesquisar</span>';}
 function desenhaLista(){
   $('#contagem').textContent=`${nf.format(R.length)} estabelecimentos${F.uma?' (uma unidade por empresa)':''}. Clique numa linha para abrir a ficha.`;
   if(F.grupo){
@@ -511,7 +673,7 @@ function barras(titulo,chave,linhas,lim){
 function agrega(fn,rot){const m=new Map();for(const l of R){const k=fn(l);if(k==null)continue;const a=m.get(k)||{v:k,r:rot?rot(k):k,n:0,t:[0,0,0]};a.n++;a.t[TEMPS.indexOf(l.temp)]++;m.set(k,a)}return [...m.values()]}
 function desenhaPanorama(){
   const n=k=>R.filter(l=>l._f[k]).length,emp=new Set(R.map(l=>l.raiz)).size;
-  $('#p-numeros').innerHTML=[[nf.format(R.length),'estabelecimentos'],[nf.format(emp),'empresas (raiz do CNPJ)'],[nf.format(n('anp')),'com tanque próprio de diesel'],[nf.format(n('rntrc')),'com RNTRC ativo'],[nf.format(n('bus')),'com ônibus na ANTT'],[nf.format(n('cel')),'com celular próprio'],[nf.format(n('semfone')),'com contato a pesquisar'],[nf.format(R.filter(l=>l.gatilho>0).length),'com gatilho recente'],[nf.format(R.filter(l=>l.risco==='alto'||l.risco==='médio').length),'com risco médio ou alto'],[nf.format(R.reduce((t,l)=>t+((l.consumo&&l.consumo.arla)||0),0)),'litros de ARLA/mês estimados (onde há base)']].map(([v,r])=>`<div><b>${v}</b><span class="small mute">${r}</span></div>`).join('');
+  $('#p-numeros').innerHTML=[[nf.format(R.length),'estabelecimentos'],[nf.format(emp),'empresas (raiz do CNPJ)'],[nf.format(n('anp')),'com tanque próprio de diesel'],[nf.format(n('rntrc')),'com RNTRC ativo'],[nf.format(n('bus')),'com ônibus na ANTT'],[nf.format(R.filter(waProvavel).length),'com WhatsApp provável'],[nf.format(n('semfone')),'com contato a pesquisar'],[nf.format(R.filter(l=>l.gatilho>0).length),'com gatilho recente'],[nf.format(R.filter(l=>l.risco==='alto'||l.risco==='médio').length),'com risco médio ou alto'],[nf.format(R.reduce((t,l)=>t+((l.consumo&&l.consumo.arla)||0),0)),'litros de ARLA/mês estimados (onde há base)']].map(([v,r])=>`<div><b>${v}</b><span class="small mute">${r}</span></div>`).join('');
   const quentes=x=>x.sort((a,b)=>b.t[0]-a.t[0]||b.n-a.n);
   const bairros=agrega(l=>l.bairro?l.cidade+'§'+l.bairro:null).map(x=>{const [c,b]=x.v.split('§');return {...x,v:b,c,r:b+' · '+c}});
   $('#p-grade').innerHTML=[
@@ -525,10 +687,10 @@ function desenhaPanorama(){
   ].join('');
 }
 function rota(){
-  const VIEWS=['inicio','lista','panorama','compras','como-funciona'],v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
+  const VIEWS=['inicio','relatorios','lista','panorama','compras','como-funciona'],v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'inicio';
   for(const k of VIEWS){$('#v-'+k).classList.toggle('hide',k!==v);const a=$('#n-'+k);v===k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
   const cheio=v!=='lista'&&v!=='panorama';$('#filtros-band').classList.toggle('hide',cheio);$('.layout').classList.toggle('full',cheio);if(v==='compras'&&META.compras_publicas)desenhaCompras();
-  if(L.length){atualiza();if(v==='inicio')desenhaHome()}
+  if(L.length){atualiza();if(v==='inicio')desenhaHome();if(v==='relatorios')desenhaRel()}
 }
 
 /* ---------- ficha ---------- */
@@ -537,7 +699,7 @@ const OFERTA={'Frota própria':'ARLA 32, lubrificante diesel e filtros para cami
 function abreFicha(i,manter){
   const l=L[i],d=$('#ficha'),q=encodeURIComponent;
   const busca=`${l.nome} ${l.cidade}`,end=`${l.endereco}, ${l.bairro}, ${l.cidade} - MG`;
-  const contatos=l.contatos.map(c=>{const dig=(c.digitos||'');const wa=c.tipo==='celular'?`<a class="btn sec" href="https://wa.me/55${dig}" target="_blank" rel="noopener">WhatsApp</a>`:'';
+  const contatos=l.contatos.map(c=>{const dig=(c.digitos||'');const wa=c.tipo==='celular'?`<a class="btn sec" href="${waLink(dig,mensagem(l))}" target="_blank" rel="noopener">WhatsApp</a>`:'';
     const lig=dig?`<a class="btn sec" href="tel:+55${dig}">Ligar</a>`:'';const em=c.tipo==='e-mail'?`<a class="btn sec" href="mailto:${esc(c.valor)}">E-mail</a>`:'';
     return `<div class="contato"><div style="flex:1 1 220px"><span class="v">${esc(c.valor)}</span><br><span class="small mute">${esc(c.tipo)} · ${esc(c.fonte)}, ${esc(c.data)}</span>${c.repetido_em?`<br><span class="tag alerta">Aparece em ${c.repetido_em} empresas: provável contador</span>`:''}${c.contador?'<br><span class="tag alerta">Parece e-mail de contador/escritório</span>':''}</div>${wa}${lig}${em}<button class="btn sec" type="button" data-copia="${esc(c.valor)}">Copiar</button></div>`}).join('')||'<p class="mute">Sem telefone nem e-mail na Receita.</p>';
   const blocos=['Perfil','Evidência','Gatilho','Acesso','Desqualificador'];
@@ -545,10 +707,11 @@ function abreFicha(i,manter){
   const kv=a=>`<dl class="kv">${a.filter(x=>x[1]!==''&&x[1]!=null).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   const rn=l.rntrc,an=l.anp;
   d.innerHTML=`<div class="ficha-top"><div style="display:flex;justify-content:space-between;gap:12px;align-items:start"><div><h2 id="fi-nome" style="margin:0">${esc(l.nome)}</h2><p class="mute small" style="margin:4px 0 0">${esc(l.razao)} · CNPJ ${esc(cnpjF(l.cnpj))} · ${esc(l.mf.toLowerCase())}</p></div><button class="btn sec" type="button" id="fi-fechar" style="color:inherit;border-color:currentColor">Fechar</button></div>
-  <p style="margin:12px 0 0">${pill(l.temp)} <b>${l.score} pontos</b> <span class="mute small">· potencial ${l.potencial} · evidência ${l.evidencia}</span></p></div>
+  <p style="margin:12px 0 0">${pill(l.temp)} <b>${l.score} pontos</b> <span class="mute small">· potencial ${l.potencial} · evidência ${l.evidencia}</span></p>${filaBar(i)}</div>
   <div class="ficha-body">
+  ${entendeHtml(l)}
+  ${msgHtml(l)}
   ${gestHtml(l)}
-  <h3>Abordagem</h3><p class="small"><b>Quem procurar:</b> ${esc(QUEM[l.seg])}.<br><b>O que oferecer:</b> ${esc(OFERTA[l.seg])}.${l.rj?'<br><b style="color:var(--brick)">Em recuperação judicial: vender só à vista ou com garantia.</b>':''}${l.matriz_fora?'<br><b>A matriz fica fora da região:</b> a compra pode ser feita pela sede; peça o contato de compras.':''}</p>
   <h3>Contatos</h3>${contatos}
   <p class="small" style="margin-top:10px"><b>Achar mais contatos:</b> <a href="https://www.google.com/maps/search/?api=1&query=${q(l.nome+' '+end)}" target="_blank" rel="noopener">Google Maps</a> · <a href="https://www.google.com/search?q=${q(busca+' telefone')}" target="_blank" rel="noopener">Google</a> · <a href="https://www.google.com/search?q=${q('site:instagram.com '+busca)}" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.google.com/search?q=${q('site:linkedin.com '+l.razao)}" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://cnpj.biz/${l.cnpj}" target="_blank" rel="noopener">CNPJ.biz</a></p>
   <h3>Dono, sócios e administradores</h3>${l.socios.length?`<div class="scroll"><table class="pts"><tbody>${l.socios.map(s=>`<tr><td><b>${esc(s.nome)}</b>${s.decide?' <span class="tag">decide</span>':''}<br><span class="small mute">${esc(s.qualificacao)}${s.entrada?' desde '+esc(dataBR(s.entrada)):''}${s.faixa?' · '+esc(s.faixa):''}${s.tipo==='empresa'?' · sócio pessoa jurídica':''}</span></td><td class="small mute" style="text-align:right">${s.outras_empresas>0?`sócio de mais ${nf.format(s.outras_empresas)} empresa${s.outras_empresas>1?'s':''} no Brasil`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="small mute">Sem quadro de sócios na Receita (comum em empresário individual).</p>'}
@@ -576,9 +739,9 @@ function abreFicha(i,manter){
     ['Endereço',`${l.endereco}, ${l.bairro}, ${l.cidade} - MG, CEP ${l.cep.replace(/^(\d{5})(\d{3})$/,'$1-$2')}`],
   ])}
   </div>`;
-  if(!d.open)d.showModal();if(!manter)d.scrollTop=0;ligaGest(l,i);
+  if(!d.open)d.showModal();if(!manter)d.scrollTop=0;ligaGest(l,i);ligaMsg(l,i);
   $('#fi-fechar').onclick=()=>d.close();
-  d.onclick=e=>{const c=e.target.closest('[data-copia]'),ab=e.target.closest('[data-abre]');if(c)copia(c.dataset.copia,'Copiado');else if(ab)abreFicha(+ab.dataset.abre);else if(e.target===d)d.close()};
+  d.onclick=e=>{const fi=e.target.closest('[data-fila]');if(fi){const v=fi.dataset.fila;if(v==='sair'){FILA=null;abreFicha(i,true)}else abreFicha(FILA[+v]);return}const c=e.target.closest('[data-copia]'),ab=e.target.closest('[data-abre]');if(c)copia(c.dataset.copia,'Copiado');else if(ab)abreFicha(+ab.dataset.abre);else if(e.target===d)d.close()};
 }
 function desenhaCompras(){
   const C=META.compras_publicas.compras||[],nf2=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -602,9 +765,10 @@ function gestHtml(l){
   if(!a)return `<div class="gest"><div class="gest-top"><div><h3 style="margin:0">Gestão</h3><p class="small mute" style="margin:2px 0 0">Fora da carteira. Puxe para registrar contatos e agendar o próximo passo.</p></div><button class="btn" type="button" id="g-puxa">Puxar para a carteira</button></div></div>`;
   const op=(arr,sel)=>arr.map(([v,r])=>`<option value="${esc(v)}"${v===sel?' selected':''}>${esc(r)}</option>`).join('');
   const q=a.qual||{},mm=MOTIVOS.map(m=>[m,m]);
+  const sel=(id,rot,ops)=>`<div><label for="q-${id}">${rot}</label><select id="q-${id}" data-q="${id}">${ops.map(o=>Array.isArray(o)?o:[o,o||'Escolha']).map(([v,r])=>`<option value="${esc(v)}"${(q[id]||'')===v?' selected':''}>${esc(r)}</option>`).join('')}</select></div>`,ps=a.pessoas||[];
   const campo=(id,rot,tipo)=>`<div><label for="q-${id}">${rot}</label><input type="${tipo||'text'}" id="q-${id}" data-q="${id}" value="${esc(q[id]||'')}"></div>`;
   return `<div class="gest">
-  <div class="gest-top"><h3 style="margin:0">Gestão</h3><span class="small mute">Na carteira desde ${esc(dataBR(isoLocal(a.criado)))} · ${a.hist.length} contato${a.hist.length===1?'':'s'}</span></div>
+  <div class="gest-top"><h3 style="margin:0">Gestão</h3><span class="small mute">Na carteira desde ${esc(dataBR(isoLocal(a.criado)))} · ${a.hist.length} contato${a.hist.length===1?'':'s'}${a.seq?(a.seq.ativa?` · sequência ${esc(a.seq.t.toLowerCase())}, passo ${a.seq.p+1} de ${(CAD[a.seq.t]||CAD.Morno).length}`:' · fora da sequência'):''}</span></div>
   <div class="filtros g3">
     <div><label for="g-etapa">Etapa</label><select id="g-etapa">${op(ETAPAS,a.etapa)}</select></div>
     <div><label for="g-prox">Próximo contato</label><input type="date" id="g-prox" value="${esc(a.prox||'')}"></div>
@@ -622,16 +786,20 @@ function gestHtml(l){
   </div>
   <button class="btn" type="button" id="r-salvar" style="margin-top:10px">Salvar contato</button>
   <h3>Qualificação</h3>
-  <div class="filtros g3">${campo('veic','Veículos (frota real)','number')}${campo('consumo','ARLA real (litros/mês)','number')}${campo('fornecedor','Compra de quem hoje')}${campo('comprador','Quem compra (nome e cargo)')}${campo('fone','Telefone de quem compra','tel')}${campo('email','E-mail de quem compra','email')}</div>
+  <div class="filtros g3">${campo('veic','Veículos a diesel (total)','number')}${campo('p7','Desses, de 2012 em diante','number')}${campo('consumo','ARLA real (litros/mês)','number')}${sel('embalagem','Compra ARLA em',['','Balde de 20 L','IBC de 1.000 L','Granel','Posto (não compra)'])}${campo('fornecedor','Compra de quem hoje')}${campo('prazo','Prazo de pagamento hoje')}${campo('valor','Potencial mensal (R$)','number')}${sel('wa','WhatsApp do número principal',[['','Não verificado'],['sim','Tem WhatsApp'],['nao','Não tem WhatsApp']])}</div>
+  <h3>Pessoas de contato</h3>${ps.map((p,k)=>{const dg=dig(p.fone);return `<div class="contato"><div style="flex:1 1 220px"><span class="v">${esc(p.nome||'Sem nome')}</span> <span class="small mute">${esc(p.cargo||'')}</span><br><span class="small">${esc([p.fone,p.email].filter(Boolean).join(' · '))}</span></div>${dg.length===11?`<a class="btn sec" href="${waLink(dg,mensagem(l))}" target="_blank" rel="noopener">WhatsApp</a>`:''}${dg.length>=10?`<a class="btn sec" href="tel:+55${dg}">Ligar</a>`:''}${p.email?`<a class="btn sec" href="mailto:${esc(p.email)}">E-mail</a>`:''}<button class="btn sec" type="button" data-pn-del="${k}">Remover</button></div>`}).join('')||'<p class="small mute">Nenhuma pessoa anotada. Registre aqui quem compra, quem cuida da manutenção e o dono.</p>'}
+  <div class="filtros" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:10px"><div><label for="pn-nome">Nome</label><input type="text" id="pn-nome"></div><div><label for="pn-cargo">Cargo</label><input type="text" id="pn-cargo" placeholder="ex.: compras"></div><div><label for="pn-fone">Telefone</label><input type="tel" id="pn-fone"></div><div><label for="pn-email">E-mail</label><input type="email" id="pn-email"></div></div>
+  <button class="btn sec" type="button" id="pn-add" style="margin-top:8px">Adicionar pessoa</button>
   <h3>Histórico</h3>${a.hist.length?`<ul class="hist">${a.hist.map(x=>`<li><b>${esc(dataHora(x.d))}</b> · ${esc(x.canal)} · ${esc(x.res)}${x.nota?`<br>${esc(x.nota)}`:''}</li>`).join('')}</ul>`:'<p class="small mute">Nenhum contato registrado ainda.</p>'}
   <p style="margin:12px 0 0"><button class="btn sec" type="button" id="g-solta">Tirar da carteira</button></p>
   </div>`;
 }
 function ligaGest(l,i){
   if(!g(l)){$('#g-puxa').onclick=()=>{puxa(l);toast('Na carteira, com contato para hoje');abreFicha(i,true)};return}
-  const sug=()=>{const r=RESULT.find(x=>x[0]===$('#r-res').value),dias=r[3]==null?null:typeof r[3]==='object'?r[3][l.temp]:r[3];
-    $('#r-prox').value=dias==null?(g(l).prox||''):maisDias(dias);$('#r-acao').value=ACAO[r[0]]||g(l).acao||'';$('#r-mot-w').classList.toggle('hide',r[2]!=='perdido')};
-  sug();$('#r-res').onchange=sug;
+  const sug=()=>{const r=RESULT.find(x=>x[0]===$('#r-res').value),sg=proxSugestao(l,r[0]);$('#r-prox').value=sg.prox;$('#r-acao').value=sg.acao;$('#r-mot-w').classList.toggle('hide',r[2]!=='perdido')};
+  sug();$('#r-res').onchange=sug;const st=passoAtual(l);if(st)$('#r-canal').value=st[1];
+  $('#pn-add').onclick=()=>{const p={nome:$('#pn-nome').value.trim(),cargo:$('#pn-cargo').value.trim(),fone:$('#pn-fone').value.trim(),email:$('#pn-email').value.trim()};if(!p.nome&&!p.fone){toast('Preencha ao menos o nome ou o telefone');return}poeG(l,{pessoas:[...(g(l).pessoas||[]),p]});toast('Pessoa adicionada');abreFicha(i,true)};
+  document.querySelectorAll('#ficha [data-pn-del]').forEach(b=>b.onclick=()=>{const ps=[...(g(l).pessoas||[])];ps.splice(+b.dataset.pnDel,1);poeG(l,{pessoas:ps});abreFicha(i,true)});
   $('#g-etapa').onchange=e=>{poeG(l,{etapa:e.target.value});$('#g-mot-w').classList.toggle('hide',e.target.value!=='perdido');toast('Etapa: '+ETR[e.target.value])};
   $('#g-prox').onchange=e=>{poeG(l,{prox:e.target.value});toast('Próximo contato salvo')};
   $('#g-acao').onchange=e=>poeG(l,{acao:e.target.value});
@@ -640,7 +808,7 @@ function ligaGest(l,i){
   $('#r-salvar').onclick=()=>{const r=RESULT.find(x=>x[0]===$('#r-res').value),nota=$('#r-nota').value.trim();
     if(r[0]==='nota'&&!nota){toast('Escreva a anotação');return}
     if(r[2]==='perdido'&&!$('#r-motivo').value){toast('Escolha o motivo da perda');return}
-    registra(l,$('#r-canal').value,r[0],nota,$('#r-prox').value,$('#r-acao').value,$('#r-motivo').value);toast('Contato salvo');abreFicha(i,true)};
+    registra(l,$('#r-canal').value,r[0],nota,$('#r-prox').value,$('#r-acao').value,$('#r-motivo').value);toast('Contato salvo');depois(i)};
   $('#g-solta').onclick=()=>{if(!confirm('Tirar da carteira? O histórico desta empresa será apagado.'))return;delete G[l.cnpj];salvaG();abreFicha(i,true)};
 }
 
@@ -656,14 +824,15 @@ function desenhaHome(){
   $('#h-ola').textContent=(hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite')+'. '+(afazer?`${nf.format(afazer)} contato${afazer>1?'s':''} para fazer hoje.`:C.length?'Agenda de hoje em dia.':'Sua carteira está vazia.');
   $('#h-sub').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})+` · ${nf.format(at.length)} leads em trabalho`;
   const lim=Date.now()-7*864e5;let c7=0,dec=0;for(const l of C)for(const x of g(l).hist)if(Date.parse(x.d)>=lim){c7++;if(/decide|Interessado|proposta|Fechou/i.test(x.res))dec++}
-  const cli=C.filter(l=>etapa(l)==='cliente').length,per=C.filter(l=>etapa(l)==='perdido').length;
-  $('#h-numeros').innerHTML=[[nf.format(atras.length),'retornos atrasados',atras.length?'atrasado':''],[nf.format(deHoje.length),'contatos para hoje'],[nf.format(at.length),'leads em trabalho'],[nf.format(c7),'contatos nos últimos 7 dias'],[nf.format(dec),'conversas boas em 7 dias'],[nf.format(cli),'clientes'],[cli+per?Math.round(cli/(cli+per)*100)+'%':'—','conversão (clientes ÷ fechados)']].map(([v,r,c])=>`<div><b class="${c||''}">${v}</b><span class="small mute">${r}</span></div>`).join('');
+  const cli=C.filter(l=>etapa(l)==='cliente').length,per=C.filter(l=>etapa(l)==='perdido').length,pond=at.reduce((t,l)=>t+(+(g(l).qual?.valor||0))*PROB[etapa(l)],0);
+  $('#h-perfil-r').textContent=PERFIL.nome?[PERFIL.nome,PERFIL.empresa].filter(Boolean).join(' · '):'preencha para assinar as mensagens';if(!PERFIL.nome)$('#h-perfil').open=true;
+  $('#h-numeros').innerHTML=[[nf.format(atras.length),'retornos atrasados',atras.length?'atrasado':''],[nf.format(deHoje.length),'contatos para hoje'],[nf.format(at.length),'leads em trabalho'],[nf.format(c7),'contatos nos últimos 7 dias'],[nf.format(dec),'conversas boas em 7 dias'],[nf.format(cli),'clientes'],[cli+per?Math.round(cli/(cli+per)*100)+'%':'—','conversão (clientes ÷ fechados)'],[brl(pond),'previsão ponderada do pipeline']].map(([v,r,c])=>`<div><b class="${c||''}">${v}</b><span class="small mute">${r}</span></div>`).join('');
   const m=GM();
   $('#h-aviso').innerHTML=!C.length?'<div class="aviso">Comece puxando leads para a carteira: use <b>Puxar os 10 primeiros</b> abaixo, ou abra uma ficha na Lista e clique em <b>Puxar para a carteira</b>. Cada contato registrado vai para a agenda com a data do próximo passo.</div>'
     :(!m.backup||Date.now()-Date.parse(m.backup)>7*864e5)?`<div class="aviso">A carteira fica salva só neste navegador. Baixe um backup toda semana${m.backup?' (o último foi em '+esc(dataHora(m.backup))+')':''}: limpar o navegador apaga o histórico.</div>`:'';
   const ABAS={hoje:['Para hoje',[...atras,...deHoje].sort(porProx)],sem:['Próximos 7 dias',prox7.sort(porProx)],nd:['Sem data',semData.sort((a,b)=>b.score-a.score)]};
   $('#h-tabs').innerHTML=Object.entries(ABAS).map(([k,[r,a]])=>`<button class="chip" type="button" data-ag="${k}" aria-pressed="${agTab===k}">${r} (${a.length})</button>`).join('');
-  const lista=ABAS[agTab][1];
+  const lista=ABAS[agTab][1];AG_LISTA=lista;
   $('#h-agenda').innerHTML=lista.length?lista.slice(0,60).map(l=>{const a=g(l),atr=a.prox&&a.prox<hoje;return `<div class="ag-row" data-i="${IDX.get(l)}" tabindex="0"><span class="quando${atr?' atrasado':''}">${a.prox?esc(dataBR(a.prox).slice(0,5)):'—'}${atr?'<br><span class="small">atrasado</span>':a.prox===hoje?'<br><span class="small mute">hoje</span>':''}</span><div><span class="nome">${esc(l.nome)}</span> ${pill(l.temp)} ${etapaTag(a.etapa)}<span class="sub" style="display:block;font-size:13px;color:var(--mute)">${esc(a.acao||'Sem próxima ação')} · ${esc(l.cidade)}${a.hist[0]?' · último: '+esc(a.hist[0].res.toLowerCase()):''}</span></div><div class="bts">${botoesFone(l)}<button class="btn" type="button" data-abre-i="${IDX.get(l)}">Registrar</button></div></div>`}).join('')+(lista.length>60?`<p class="small mute">Mostrando 60 de ${lista.length}. Veja todos na Lista, vista "Minha carteira".</p>`:'')
     :`<p class="small mute" style="padding:10px 0">${agTab==='hoje'?(C.length?'Nada para hoje. Puxe novos leads ou adiante contatos dos próximos dias.':'A agenda aparece aqui quando você puxar leads para a carteira.'):'Nada aqui.'}</p>`;
   const fora=L.filter(l=>!G[l.cnpj]&&l.temp==='Quente'&&!l.rj&&l.grupo!=='ampliação').length;
@@ -672,15 +841,63 @@ function desenhaHome(){
   const hs=[];for(const l of C)for(const x of g(l).hist)hs.push([x,l]);hs.sort((a,b)=>b[0].d.localeCompare(a[0].d));
   $('#h-ativ').innerHTML=hs.length?hs.slice(0,8).map(([x,l])=>`<div class="ativ" data-i="${IDX.get(l)}"><b>${esc(l.nome)}</b> <span class="small mute">${esc(dataHora(x.d))}</span><br>${esc(x.canal)} · ${esc(x.res)}${x.nota?`<br><span class="mute">${esc(x.nota.length>120?x.nota.slice(0,120)+'…':x.nota)}</span>`:''}</div>`).join(''):'<p class="small mute">Nenhum contato registrado ainda.</p>';
   const sg=$('#hs-seg').value,sc=$('#hs-cid').value,vistas=new Set();
-  SUG=L.filter(l=>!G[l.cnpj]&&l.fone_util&&l.risco!=='alto'&&!l.rj&&l.grupo!=='ampliação'&&l.temp!=='Frio'&&(!sg||l.seg===sg)&&(!sc||l.cidade===sc)).sort((a,b)=>b.score-a.score).filter(l=>!vistas.has(l.raiz)&&vistas.add(l.raiz)).slice(0,12);
+  SUG=L.filter(l=>!G[l.cnpj]&&l.fone_util&&l.risco!=='alto'&&!l.rj&&l.grupo!=='ampliação'&&l.temp!=='Frio'&&(!$('#hs-wa').checked||waProvavel(l))&&(!sg||l.seg===sg)&&(!sc||l.cidade===sc)).sort((a,b)=>b.score-a.score).filter(l=>!vistas.has(l.raiz)&&vistas.add(l.raiz)).slice(0,12);
   $('#h-sug').innerHTML=SUG.length?`<table class="stack"><thead><tr><th>Temperatura</th><th>Empresa</th><th>Cidade e bairro</th><th>Sinais de frota</th><th>Telefone</th><th></th></tr></thead><tbody>${SUG.map(l=>`<tr data-i="${IDX.get(l)}" tabindex="0"><td class="n">${pill(l.temp)} <b>${l.score}</b></td><td><span class="nome">${esc(l.nome)}</span><span class="sub">${esc(l.seg)}${dono(l)?' · '+esc(dono(l)):''}</span></td><td>${esc(l.cidade)}<span class="sub">${esc(l.bairro)}</span></td><td class="sin">${sinaisHtml(l)}</td><td class="n">${foneHtml(l)}</td><td><button class="btn sec" type="button" data-puxa-i="${IDX.get(l)}">Puxar</button></td></tr>`).join('')}</tbody></table>`:'<p class="small mute">Nenhum lead com esses filtros fora da carteira.</p>';
   $('#h-kanban').innerHTML=ORD_E.map(e=>{const cs=C.filter(l=>etapa(l)===e).sort(e==='cliente'||e==='perdido'?(a,b)=>(g(b).atual||'').localeCompare(g(a).atual||''):porProx);
     return `<div class="kol" data-kol="${e}"><h4><span>${esc(ETR[e])}</span><span class="mute">${cs.length}</span></h4>${cs.slice(0,40).map(l=>`<div class="kcard" draggable="true" data-t="${esc(l.temp)}" data-k="${IDX.get(l)}"><b>${esc(l.nome)}</b><span class="small mute">${g(l).prox&&ATIVAS.includes(e)?`<span class="${g(l).prox<hoje?'atrasado':''}">${esc(dataBR(g(l).prox).slice(0,5))}</span> · `:''}${esc(l.cidade)}</span></div>`).join('')}${cs.length>40?`<p class="small mute">e mais ${cs.length-40}</p>`:''}</div>`}).join('');
 }
 let SUG=[];
+const ridOf=x=>x.rid||(RESULT.find(r=>r[1]===x.res)||[''])[0];
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+function barrasR(titulo,linhas,nota){const mx=Math.max(1,...linhas.map(x=>x[1]));return `<div class="card"><h3 style="margin-top:0">${esc(titulo)}</h3>${linhas.length&&linhas.some(x=>x[1])?linhas.map(([r,n,ex])=>`<div class="fun" style="cursor:default;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto"><b title="${esc(r)}" style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r)}</b><i style="width:${n/mx*100}%"></i><span class="n">${esc(ex??nf.format(n))}</span></div>`).join(''):'<p class="small mute">Sem dados no período.</p>'}${nota?`<p class="small mute" style="margin:8px 0 0">${esc(nota)}</p>`:''}</div>`}
+function tabelaR(titulo,cab,linhas,nota){return `<div class="card" style="grid-column:1/-1"><h3 style="margin-top:0">${esc(titulo)}</h3>${linhas.length?`<div class="scroll"><table class="stack"><thead><tr>${cab.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${linhas.map(r=>`<tr style="cursor:default">${r.map((c,k)=>`<td${k?' class="n"':' class="nome"'}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="small mute">Sem dados no período.</p>'}${nota?`<p class="small mute" style="margin:8px 0 0">${esc(nota)}</p>`:''}</div>`}
+function desenhaRel(){
+  if(!IDX.size)L.forEach((l,i)=>IDX.set(l,i));
+  const per=+$('#r-per').value,ini=per?Date.now()-per*864e5:0,noP=d=>Date.parse(d)>=ini;
+  const C=L.filter(l=>G[l.cnpj]),acts=[];for(const l of C)for(const x of g(l).hist)if(noP(x.d))acts.push([x,l]);
+  const cont=new Set(acts.map(a=>a[1].cnpj)),posE=new Set(acts.filter(a=>POS.includes(ridOf(a[0]))).map(a=>a[1].cnpj));
+  const chegou=e=>C.filter(l=>(g(l).etapas||[]).some(x=>x.e===e&&noP(x.d)));
+  const cliP=chegou('cliente'),perP=chegou('perdido');
+  const ativas=C.filter(l=>ATIVAS.includes(etapa(l))),val=l=>+(g(l).qual?.valor||0);
+  const pipe=ativas.reduce((t,l)=>t+val(l),0),pond=ativas.reduce((t,l)=>t+val(l)*PROB[etapa(l)],0);
+  const t1=C.map(l=>{const h=g(l).hist;if(!h.length)return null;const p1=h[h.length-1];return noP(p1.d)?(Date.parse(p1.d)-Date.parse(g(l).criado))/864e5:null}).filter(x=>x!=null);
+  const ciclo=cliP.map(l=>{const e=(g(l).etapas||[]).find(x=>x.e==='cliente');return (Date.parse(e.d)-Date.parse(g(l).criado))/864e5});
+  const media=a=>a.length?(a.reduce((s2,x)=>s2+x,0)/a.length).toLocaleString('pt-BR',{maximumFractionDigits:1})+' dias':'—';
+  $('#r-sub').textContent=`${per?'Últimos '+per+' dias':'Desde o início'} · ${nf.format(C.length)} empresas na carteira · registros deste navegador`;
+  $('#r-numeros').innerHTML=[[nf.format(acts.length),'contatos registrados'],[nf.format(cont.size),'empresas contatadas'],[pct(posE.size,cont.size),'taxa de resposta (conversa boa ÷ contatadas)'],[nf.format(cliP.length),'novos clientes'],[nf.format(perP.length),'perdidos'],[brl(pipe),'pipeline aberto (potencial mensal)'],[brl(pond),'previsão ponderada'],[media(t1),'tempo médio até o 1º contato'],[media(ciclo),'ciclo médio até virar cliente']].map(([v,r])=>`<div><b>${v}</b><span class="small mute">${r}</span></div>`).join('');
+  const nd=Math.min(per||30,30),dias=[];for(let k=nd-1;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);dias.push(isoLocal(d))}
+  const pd=new Map(dias.map(d=>[d,0]));for(const [x] of acts){const k=isoLocal(x.d);if(pd.has(k))pd.set(k,pd.get(k)+1)}
+  const mxd=Math.max(1,...pd.values());
+  const diasHtml=`<div class="card"><h3 style="margin-top:0">Contatos por dia</h3><div class="dias">${[...pd].map(([d,n])=>`<i style="height:${n/mxd*100}%" title="${dataBR(d)}: ${n} contato${n===1?'':'s'}"></i>`).join('')}</div><div class="small mute" style="display:flex;justify-content:space-between"><span>${dataBR(dias[0]).slice(0,5)}</span><span>máximo de ${mxd} num dia</span><span>${dataBR(dias[dias.length-1]).slice(0,5)}</span></div></div>`;
+  const grp=fn=>{const m=new Map();for(const a of acts){const k=fn(a);const o=m.get(k)||[0,0];o[0]++;if(POS.includes(ridOf(a[0])))o[1]++;m.set(k,o)}return [...m].sort((a,b)=>b[1][0]-a[1][0])};
+  const canal=grp(a=>a[0].canal).map(([k,[n,p2]])=>[k,n,`${nf.format(n)} · ${pct(p2,n)} boas`]);
+  const resu=[...conta(acts,a=>a[0].res)].sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n]);
+  const fun=['fila',...ATIVAS.slice(1),'cliente'].map(e=>[ETR[e],chegou(e).length]),funL=fun.map(([r,n],k)=>[r,n,k?`${nf.format(n)} · ${pct(n,fun[k-1][1])}`:nf.format(n)]);
+  const pipeL=ATIVAS.map(e=>{const v=ativas.filter(l=>etapa(l)===e).reduce((t,l)=>t+val(l),0);return [ETR[e],v,`${brl(v)} · peso ${Math.round(PROB[e]*100)}%`]});
+  const mot=[...conta(perP,l=>g(l).motivo||'Sem motivo')].sort((a,b)=>b[1]-a[1]);
+  const mods=new Map();for(const l of C){const h=g(l).hist;h.forEach((x,k)=>{if(!x.mod||!noP(x.d))return;const o=mods.get(x.mod)||[0,0];o[0]++;const lim=Date.parse(x.d)+7*864e5;if(h.slice(0,k).some(y=>POS.includes(ridOf(y))&&Date.parse(y.d)<=lim))o[1]++;mods.set(x.mod,o)})}
+  const modL=[...mods].map(([k,[n,p2]])=>[rotMod(k),n,`${nf.format(n)} enviadas · ${pct(p2,n)} responderam`]).sort((a,b)=>b[1]-a[1]);
+  const tempL=TEMPS.map(t=>{const ls=C.filter(l=>l.temp===t&&cont.has(l.cnpj)),b=ls.filter(l=>posE.has(l.cnpj)).length;return [t,ls.length?b/ls.length*100:0,ls.length?`${pct(b,ls.length)} de ${nf.format(ls.length)}`:'sem contatos']});
+  const sq=C.map(l=>g(l).seq).filter(Boolean),sqL=[['Em andamento',sq.filter(x=>x.ativa).length],['Saíram porque responderam',sq.filter(x=>!x.ativa&&POS.includes(x.saiu)).length],['Terminaram sem resposta',sq.filter(x=>!x.ativa&&!x.saiu).length],['Saíram por outro motivo',sq.filter(x=>!x.ativa&&x.saiu&&!POS.includes(x.saiu)).length]];
+  const porDim=fn=>{const m=new Map();for(const l of C){const k=fn(l);const o=m.get(k)||{p:0,c:0,b:0,cl:0,pe:0};if(noP(g(l).criado))o.p++;if(cont.has(l.cnpj))o.c++;if(posE.has(l.cnpj))o.b++;if(etapa(l)==='cliente')o.cl++;if(etapa(l)==='perdido')o.pe++;m.set(k,o)}return [...m].sort((a,b)=>b[1].c-a[1].c||b[1].p-a[1].p).map(([k,o])=>[k,nf.format(o.p),nf.format(o.c),nf.format(o.b),pct(o.b,o.c),nf.format(o.cl),pct(o.cl,o.cl+o.pe)])};
+  const cabD=['','Puxados no período','Contatados','Conversa boa','Taxa de resposta','Clientes (total)','Conversão (total)'];
+  $('#r-grade').innerHTML=[diasHtml,
+    barrasR('Funil: empresas que chegaram a cada etapa',funL,'Ao lado: quantas chegaram e a conversão a partir da etapa anterior.'),
+    barrasR('Pipeline aberto por etapa',pipeL,'Soma do potencial mensal preenchido na Qualificação e o peso usado na previsão.'),
+    barrasR('Contatos por canal',canal,'Conversa boa = falou com quem decide, pediu proposta, recebeu proposta ou fechou.'),
+    barrasR('Resultado dos contatos',resu),
+    barrasR('Mensagens prontas: resposta em até 7 dias',modL),
+    barrasR('A temperatura acerta? Conversa boa por temperatura',tempL,'Se os frios responderem tanto quanto os quentes, a pontuação precisa de ajuste.'),
+    barrasR('Sequências de contato',sqL),
+    barrasR('Motivos de perda',mot),
+    tabelaR('Por segmento',cabD,porDim(l=>l.seg)),
+    tabelaR('Por cidade',cabD,porDim(l=>l.cidade)),
+  ].join('');
+}
 function ligaHome(){
   const v=$('#v-inicio');
   v.addEventListener('click',e=>{
+    const wa=e.target.closest('[data-wa-i]');if(wa){const l=L[+wa.dataset.waI];registraMsg(l,modeloPadrao(l));toast('Mensagem registrada no histórico');setTimeout(desenhaHome,300);return}
     const ag=e.target.closest('[data-ag]');if(ag){agTab=ag.dataset.ag;desenhaHome();return}
     const pu=e.target.closest('[data-puxa-i]');if(pu){puxa(L[+pu.dataset.puxaI]);toast('Na carteira, com contato para hoje');desenhaHome();return}
     const ab=e.target.closest('[data-abre-i]');if(ab){abreFicha(+ab.dataset.abreI);return}
@@ -689,7 +906,12 @@ function ligaHome(){
     const r=e.target.closest('[data-i],[data-k]');if(r)abreFicha(+(r.dataset.i??r.dataset.k));
   });
   v.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-i]'))e.target.click()});
-  $('#hs-seg').onchange=$('#hs-cid').onchange=desenhaHome;
+  $('#hs-seg').onchange=$('#hs-cid').onchange=$('#hs-wa').onchange=desenhaHome;
+  $('#b-fila').onclick=()=>{if(!AG_LISTA.length){toast('Nada nesta aba da agenda');return}FILA=AG_LISTA.map(l=>IDX.get(l));abreFicha(FILA[0])};
+  for(const [id,k] of [['#p-nome','nome'],['#p-emp','empresa'],['#p-fone','fone']]){$(id).value=PERFIL[k]||'';$(id).onchange=()=>{PERFIL[k]=$(id).value.trim();try{localStorage.setItem('lf-perfil',JSON.stringify(PERFIL))}catch(e){}desenhaHome();toast('Assinatura salva')}}
+  $('#r-per').onchange=desenhaRel;
+  $('#b-ativ-csv').onclick=()=>{const cel=x=>'"'+String(x??'').replace(/"/g,'""')+'"',ls=[];for(const l of L){const a=G[l.cnpj];if(!a)continue;for(const x of a.hist)ls.push([dataHora(x.d),l.nome,cnpjF(l.cnpj),x.canal,x.res,x.nota,x.mod?rotMod(x.mod):'',ETR[a.etapa],l.temp,l.seg,l.cidade].map(cel).join(';'))}
+    baixa(`atividades-leads-frota-${hojeISO()}.csv`,'\ufeff'+[['Data','Empresa','CNPJ','Canal','Resultado','Anotação','Modelo de mensagem','Etapa atual','Temperatura','Segmento','Cidade'].map(cel).join(';'),...ls].join('\n'),'text/csv;charset=utf-8');toast(ls.length+' atividades exportadas')};
   $('#b-puxa10').onclick=()=>{const n=Math.min(10,SUG.length);SUG.slice(0,10).forEach(puxa);toast(n+' leads na carteira, com contato para hoje');desenhaHome()};
   const k=$('#h-kanban');
   k.addEventListener('dragstart',e=>{const c=e.target.closest('[data-k]');if(c)e.dataTransfer.setData('text/plain',c.dataset.k)});
@@ -702,8 +924,8 @@ function ligaHome(){
   $('#f-restaura').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text()),src=o.carteira||{};let n=0;
     for(const [k,a] of Object.entries(src)){if(!G[k]||(a.atual||'')>(G[k].atual||'')){G[k]=a;n++}}salvaG();toast(`Backup restaurado: ${n} empresa${n===1?'':'s'} atualizada${n===1?'':'s'}`);desenhaHome()}catch(err){toast('Arquivo de backup inválido')}e.target.value=''};
   $('#b-cart-csv').onclick=()=>{const cel=x=>'"'+String(x??'').replace(/"/g,'""')+'"',C=L.filter(l=>G[l.cnpj]);
-    const cab=['Empresa','CNPJ','Temperatura','Pontos','Etapa','Próximo contato','O que fazer','Telefone','Cidade','Bairro','Frota real','ARLA real L/mês','Compra de quem','Quem compra','Telefone de quem compra','E-mail de quem compra','Contatos registrados','Último contato','Última anotação','Motivo da perda','Na carteira desde'];
-    const ls=C.map(l=>{const a=g(l),q=a.qual||{},f=melhorFone(l);return [l.nome,cnpjF(l.cnpj),l.temp,l.score,ETR[a.etapa],a.prox||'',a.acao||'',f?f.valor:'',l.cidade,l.bairro,q.veic,q.consumo,q.fornecedor,q.comprador,q.fone,q.email,a.hist.length,a.hist[0]?dataHora(a.hist[0].d)+' '+a.hist[0].res:'',a.hist[0]?.nota||'',a.motivo||'',isoLocal(a.criado)].map(cel).join(';')});
+    const cab=['Empresa','CNPJ','Temperatura','Pontos','Etapa','Próximo contato','O que fazer','Telefone','Cidade','Bairro','Frota real','Frota 2012+','ARLA real L/mês','Embalagem','Compra de quem','Prazo','Potencial mensal R$','WhatsApp','Pessoas de contato','Contatos registrados','Último contato','Última anotação','Motivo da perda','Na carteira desde'];
+    const ls=C.map(l=>{const a=g(l),q=a.qual||{},f=melhorFone(l);return [l.nome,cnpjF(l.cnpj),l.temp,l.score,ETR[a.etapa],a.prox||'',a.acao||'',f?f.valor:'',l.cidade,l.bairro,q.veic,q.p7,q.consumo,q.embalagem,q.fornecedor,q.prazo,q.valor,{sim:'tem',nao:'não tem'}[q.wa]||'não verificado',(a.pessoas||[]).map(p=>[p.nome,p.cargo,p.fone,p.email].filter(Boolean).join(' / ')).join(' | '),a.hist.length,a.hist[0]?dataHora(a.hist[0].d)+' '+a.hist[0].res:'',a.hist[0]?.nota||'',a.motivo||'',isoLocal(a.criado)].map(cel).join(';')});
     baixa(`carteira-leads-frota-${hojeISO()}.csv`,'﻿'+[cab.map(cel).join(';'),...ls].join('\n'),'text/csv;charset=utf-8');toast(`${C.length} empresas exportadas`)};
 }
 async function copia(t,msg){try{await navigator.clipboard.writeText(t);toast(msg)}catch(e){toast('O navegador bloqueou a cópia')}}
